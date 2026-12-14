@@ -107,6 +107,7 @@ function crearListProductos(contenedor, data) {
   if (!cuerpoTabla || !Array.isArray(data)) return;
 
   cuerpoTabla.innerHTML = "";
+
   const fragmento = document.createDocumentFragment();
 
   data.forEach((producto, index) => {

@@ -161,7 +161,7 @@
 .headerFotoPerfil h3 {
   margin: 0 0 6px;
   color: #071326;
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 450;
 }
 
@@ -224,8 +224,8 @@
 }
 
 .accionesFotoPerfil {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
 }
 

@@ -13,7 +13,7 @@ const cargarUI = {
     }
 
     perfil = await request.obtenerPerfil();
-
+    console.log("Perfil cargado:", perfil);
     return perfil;
   },
 
@@ -91,11 +91,10 @@ function configurarAvatar(nombre) {
 
 function configurarFotoPerfil(datosUsuario) {
   const rutaGuardada = String(datosUsuario?.url_img || "").trim();
-  const fotoGoogle =
-    supabase.auth.getSession().then(({ data }) => {
-      const metadata = data?.session?.user?.user_metadata || {};
-      return metadata.avatar_url || metadata.picture || "";
-    });
+  const fotoGoogle = supabase.auth.getSession().then(({ data }) => {
+    const metadata = data?.session?.user?.user_metadata || {};
+    return metadata.avatar_url || metadata.picture || "";
+  });
 
   fotoGoogle.then((urlGoogle) => {
     let url = rutaGuardada;
@@ -157,6 +156,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const nombreUsuario = document.querySelectorAll(".nombre_usuario");
+    const correo_user_perfil = document.querySelector(".correo_user_perfil");
+    const rol_usuario = document.querySelector(".rol_user");
     const totalProduct = document.getElementById("total_productos");
     const totalInven = document.getElementById("total_inventario");
     const totalUsua = document.getElementById("total_usuarios");
@@ -165,6 +166,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       nombreUsuario.forEach((nombre) => {
         nombre.textContent = datos_usuario.nombre;
       });
+    }
+    if (correo_user_perfil) {
+      correo_user_perfil.textContent = datos_usuario.correo;
+    }
+    if (rol_usuario) {
+      rol_usuario.textContent =
+        datos_usuario.rol.charAt(0).toUpperCase() + datos_usuario.rol.slice(1);
     }
 
     if (totalProduct) {

@@ -183,7 +183,12 @@
 .categoria img {
   width: 70px;
   height: 100px;
-  object-fit: cover;
+  object-fit: contain;
+  transition: 0.3s ease-in-out;
+}
+
+.categoria img:hover {
+  transform: scale(1.2);
 }
 
 .list_productos {
@@ -215,21 +220,19 @@
   background: var(--colorBlanco);
   border-radius: 10px;
   box-shadow: 0 0 1px gainsboro;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
   gap: 10px;
   padding: 15px;
 }
 
-.CardProducto {
-  display: grid;
-  grid-template-columns: 40% 1fr;
-  align-items: center;
-}
-
 .CardProducto img {
-  object-fit: cover;
+  width: 100%;
   height: 150px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
 }
 
 .btnFavorito {
