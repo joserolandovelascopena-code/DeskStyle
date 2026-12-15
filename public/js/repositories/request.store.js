@@ -1,6 +1,36 @@
 import { supabase } from "../../../db/supabase.js";
 
 const request_store = {
+  async obtenerPerfil() {
+    const { data: session, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError) {
+      console.error("Error al obtener la sesión:", sessionError.message);
+      return null;
+    }
+
+    const user = session?.session?.user;
+
+    if (!user) {
+      console.warn("No hay una sesión activa.");
+      return null;
+    }
+
+    const { data, error } = await supabase
+      .from("perfil")
+      .select("*")
+      .eq("id_auth", user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Error al cargar el perfil:", error.message);
+      return null;
+    }
+
+    return data;
+  },
+
   async productDestacados() {
     const { data: productos, error: productoError } = await supabase
       .from("productos")
@@ -59,6 +89,43 @@ const request_store = {
       };
     });
     return listaCategorias;
+  },
+
+  async cargarListaProductos() {
+    const { data: productos, error: productosError } = await supabase
+      .from("productos")
+      .select(
+        `
+    *,
+    categoria:categorias!inner(id_categoria, nombre),
+    detalle:producto_detalle!inner(
+      peso, 
+      material, 
+      largo, 
+      alto, 
+      ancho, 
+      estadoproduct
+    )
+    `,
+      )
+      .eq("producto_detalle.estadoproduct", "activo");
+
+    if (productosError) {
+      throw new Error(productosError.message);
+    }
+
+    const listaProductos = productos.map((producto) => {
+      const { data } = supabase.storage
+        .from("productos")
+        .getPublicUrl(producto.url_img_product);
+
+      return {
+        ...producto,
+        publicUrl: `${data.publicUrl}?v=${producto.actualizado}`,
+      };
+    });
+
+    return listaProductos;
   },
 };
 

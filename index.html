@@ -65,6 +65,8 @@
     <!-- Estilos locales -->
     <link rel="stylesheet" href="./index.css" />
     <link rel="stylesheet" href="./public/css/utils.css/header_footer.css" />
+    <link rel="stylesheet" href="./public/css/ventanas.css" />
+    <link rel="stylesheet" href="./public/css/utils.css/style_loader.css" />
 
     <!-- Preconexión de Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -117,6 +119,7 @@
           </button>
         </div>
       </div>
+
       <hearder class="nav_menu">
         <ul class="menu_social">
           <li class="opccion_social">
@@ -156,7 +159,12 @@
             </div>
           </div>
           <div class="opciones_bar">
-            <div class="opccionBar">
+            <div id="btnRegistrarme">
+              <i class="fa-regular fa-user"></i>
+              <a href="./public/pages/auth/register.html">Registrarme</a>
+            </div>
+
+            <div style="display: none" class="opccionBar" id="cuenta_usuario">
               <i class="fa-regular fa-user"></i>
               <p class="text_oculto">Cuenta</p>
             </div>
@@ -204,249 +212,277 @@
           </ul>
         </nav>
       </hearder>
-      <section class="banner_info">
-        <article class="banner">
-          <aside class="info_baner">
-            <h1>
-              Decora tu espacio, expresa tu
-              <strong id="colorTex">estilo.</strong>
-            </h1>
-            <p>
-              Encuentra todo lo que necesitas para transformar tu escritorio,
-              habitación u oficina.
-            </p>
-            <div class="btnsOpcio_banner">
-              <button class="btnBannerPage_Product">
-                Ver productos
-                <span class="material-symbols-outlined"> trending_flat </span>
+      <div class="contenidoCentral">
+        <section class="VerProducto">
+          <div class="vpProducto-contenedor">
+            <!-- Galería de imágenes -->
+            <div class="vpProducto-galeria">
+              <button
+                class="vpProducto-flecha vpProducto-flechaAnterior"
+                aria-label="Imagen anterior"
+              >
+                <span class="material-symbols-outlined">chevron_left</span>
               </button>
-              <button class="btnBannerPage_Nov">
-                Novedades
-                <span class="material-symbols-outlined"> newsstand </span>
+
+              <div class="vpProducto-imagenPrincipal">
+                <img
+                  id="vpProducto-imagenActiva"
+                  src="./public/icons/Images_web/product1.png"
+                  alt="Imagen del producto"
+                />
+              </div>
+
+              <button
+                class="vpProducto-flecha vpProducto-flechaSiguiente"
+                aria-label="Imagen siguiente"
+              >
+                <span class="material-symbols-outlined">chevron_right</span>
               </button>
-            </div>
-          </aside>
-          <aside class="images_banner">
-            <img
-              src="./public/icons/Images_web/banner_1.png"
-              alt="Carrusel productos"
-              loading="lazy"
-            />
-          </aside>
-        </article>
-      </section>
 
-      <main class="menu_categorias">
-        <section>
-          <article class="categoria">
-            <img
-              src="./public/icons/Images_web//product1.png"
-              alt="Imagen categoria."
-            />
-            <h4 class="title_categoria">Lámparas LED</h4>
-          </article>
-        </section>
-        <section>
-          <article class="categoria">
-            <img
-              src="./public/icons/Images_web//product1.png"
-              alt="Imagen categoria."
-            />
-            <h4 class="title_categoria">Lámparas LED</h4>
-          </article>
-        </section>
-        <section>
-          <article class="categoria">
-            <img
-              src="./public/icons/Images_web//product1.png"
-              alt="Imagen categoria."
-            />
-            <h4 class="title_categoria">Lámparas LED</h4>
-          </article>
-        </section>
-        <section>
-          <article class="categoria">
-            <img
-              src="./public/icons/Images_web//product1.png"
-              alt="Imagen categoria."
-            />
-            <h4 class="title_categoria">Lámparas LED</h4>
-          </article>
-        </section>
-        <section>
-          <article class="categoria">
-            <img
-              src="./public/icons/Images_web//product1.png"
-              alt="Imagen categoria."
-            />
-            <h4 class="title_categoria">Lámparas LED</h4>
-          </article>
-        </section>
-        <section>
-          <article class="categoria">
-            <img
-              src="./public/icons/Images_web//product1.png"
-              alt="Imagen categoria."
-            />
-            <h4 class="title_categoria">Lámparas LED</h4>
-          </article>
-        </section>
-        <section>
-          <article class="categoria">
-            <img
-              src="./public/icons/Images_web//product1.png"
-              alt="Imagen categoria."
-            />
-            <h4 class="title_categoria">Lámparas LED</h4>
-          </article>
-        </section>
-        <section>
-          <article class="categoria">
-            <img
-              src="./public/icons/Images_web//product1.png"
-              alt="Imagen categoria."
-            />
-            <h4 class="title_categoria">Lámparas LED</h4>
-          </article>
-        </section>
-      </main>
-      <section class="list_productos">
-        <div class="encabezado">
-          <h3>Productos destacados</h3>
-
-          <div class="btnVerTodos">
-            Ver todos
-            <span class="material-symbols-outlined"> trending_flat </span>
-          </div>
-        </div>
-        <article class="productos">
-          <div class="CardProducto">
-            <div class="img_product">
-              <img src="./public/icons/Images_web/poster.jpg" alt="Producto" />
-            </div>
-            <div class="infoProducto">
-              <div class="btnFavorito">
-                <i class="fa-regular fa-heart"></i>
-              </div>
-              <h4>Nombre del producto</h4>
-              <div class="calificacionProduct">
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <p>(49)</p>
-              </div>
-
-              <div class="precio">
-                <span class="precio">$99.99</span>
-              </div>
-
-              <div class="btnAgregarCarrito">
-                <button>
-                  <span class="material-symbols-outlined">
-                    add_shopping_cart
-                  </span>
+              <div class="vpProducto-miniaturas">
+                <button class="vpProducto-miniatura vpProducto-miniaturaActiva">
+                  <img
+                    src="./public/icons/Images_web/producto.png"
+                    alt="Vista 1"
+                  />
+                </button>
+                <button class="vpProducto-miniatura">
+                  <img
+                    src="./public/icons/Images_web/producto.png"
+                    alt="Vista 2"
+                  />
+                </button>
+                <button class="vpProducto-miniatura">
+                  <img
+                    src="./public/icons/Images_web/producto.png"
+                    alt="Vista 3"
+                  />
                 </button>
               </div>
             </div>
-          </div>
 
-          <div class="CardProducto">
-            <div class="img_product">
-              <img src="./public/icons/Images_web/poster.jpg" alt="Producto" />
+            <!-- Información del producto -->
+            <div class="vpProducto-informacion">
+              <span class="vpProducto-etiqueta">Producto destacado</span>
+
+              <h2 id="vpProducto-nombre">Organizador de escritorio</h2>
+
+              <div class="vpProducto-calificacion">
+                <span class="material-symbols-outlined">star</span>
+                <span class="material-symbols-outlined">star</span>
+                <span class="material-symbols-outlined">star</span>
+                <span class="material-symbols-outlined">star</span>
+                <span class="material-symbols-outlined">star_half</span>
+                <span class="vpProducto-puntuacion">4.8</span>
+                <span class="vpProducto-totalResenas">(90 reseñas)</span>
+              </div>
+
+              <div class="vpProducto-precio">
+                <strong id="vpProducto-precioActual">$3.50</strong>
+                <del id="vpProducto-precioAnterior">$5.50</del>
+                <span class="vpProducto-descuento">Ahorra $2.00</span>
+              </div>
+
+              <p class="vpProducto-descripcion">
+                Un práctico accesorio para organizar y decorar tu escritorio.
+                Ideal para mantener tus espacios ordenados y con estilo.
+              </p>
+
+              <div class="vpProducto-caracteristicas">
+                <div class="vpProducto-caracteristica">
+                  <span class="material-symbols-outlined">category</span>
+                  <p><strong>Material:</strong> Alta calidad</p>
+                </div>
+
+                <div class="vpProducto-caracteristica">
+                  <span class="material-symbols-outlined">straighten</span>
+                  <p><strong>Dimensiones:</strong> 15 cm</p>
+                </div>
+
+                <div class="vpProducto-caracteristica">
+                  <span class="material-symbols-outlined">inventory_2</span>
+                  <p><strong>Incluye:</strong> 1 unidad</p>
+                </div>
+
+                <div class="vpProducto-caracteristica">
+                  <span class="material-symbols-outlined">shopping_bag</span>
+                  <p><strong>Categoría:</strong> Decoración</p>
+                </div>
+              </div>
             </div>
-            <div class="infoProducto">
-              <div class="btnFavorito">
-                <i class="fa-regular fa-heart"></i>
-              </div>
-              <h4>Nombre del producto</h4>
-              <div class="calificacionProduct">
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <p>(49)</p>
+
+            <!-- Panel de compra -->
+            <aside class="vpProducto-compra">
+              <div class="vpProducto-compraEncabezado">
+                <strong id="vpProducto-precioCompra">$3.50</strong>
+                <span class="vpProducto-estadoStock">En stock</span>
               </div>
 
-              <div class="precio">
-                <span class="precio">$99.99</span>
+              <label class="vpProducto-labelCantidad">Cantidad:</label>
+
+              <div class="vpProducto-controlCantidad">
+                <button type="button" aria-label="Disminuir cantidad">−</button>
+                <span id="vpProducto-cantidad">1</span>
+                <button type="button" aria-label="Aumentar cantidad">+</button>
               </div>
 
-              <div class="btnAgregarCarrito">
-                <button>
-                  <span class="material-symbols-outlined">
-                    add_shopping_cart
-                  </span>
+              <button class="vpProducto-btnPedido">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                Hacer pedido
+              </button>
+
+              <button class="vpProducto-btnFavorito">
+                <span class="material-symbols-outlined">favorite_border</span>
+                Agregar a favoritos
+              </button>
+
+              <div class="vpProducto-avisoStock">
+                <span class="material-symbols-outlined"
+                  >notifications_active</span
+                >
+                <div>
+                  <strong>¡Date prisa!</strong>
+                  <p>Quedan solo 7 unidades disponibles.</p>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Comentarios -->
+            <div class="vpProducto-comentarios">
+              <h3>Comentarios</h3>
+
+              <article class="vpProducto-resena">
+                <div class="vpProducto-resenaUsuario">
+                  <img
+                    src="./public/icons/Images_web/sin_foto_perfil.jpg  "
+                    alt="Usuario"
+                  />
+                  <div>
+                    <strong>Carlos Alberto</strong>
+                    <div class="vpProducto-resenaEstrellas">
+                      ★★★★★
+                      <span>12 de junio de 2026</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="vpProducto-textoResena">
+                  El producto tiene una excelente calidad y un acabado muy
+                  bonito. Cumple perfectamente con lo esperado.
+                </p>
+
+                <div class="vpProducto-resenaUtilidad">
+                  <span>¿Te resultó útil?</span>
+                  <button>Sí</button>
+                  <button>No</button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Opiniones generales -->
+            <aside class="vpProducto-opiniones">
+              <h3>Opiniones de clientes</h3>
+
+              <div class="vpProducto-resumenCalificacion">
+                <strong>4.8</strong>
+                <div class="vpProducto-estrellasGrandes">★★★★☆</div>
+              </div>
+              <p class="vpProducto-totalOpiniones">Basado en 0 opiniones</p>
+              <button class="vpProducto-btnResena">Agrega una reseña</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="banner_info">
+          <article class="banner">
+            <aside class="info_baner">
+              <h1>
+                Decora tu espacio, expresa tu
+                <strong id="colorTex">estilo.</strong>
+              </h1>
+              <p>
+                Encuentra todo lo que necesitas para transformar tu escritorio,
+                habitación u oficina.
+              </p>
+              <div class="btnsOpcio_banner">
+                <button class="btnBannerPage_Product">
+                  Ver productos
+                  <span class="material-symbols-outlined"> trending_flat </span>
+                </button>
+                <button class="btnBannerPage_Nov">
+                  Novedades
+                  <span class="material-symbols-outlined"> newsstand </span>
                 </button>
               </div>
+            </aside>
+            <aside class="images_banner">
+              <img
+                src="./public/icons/Images_web/banner_1.png"
+                alt="Carrusel productos"
+                loading="lazy"
+              />
+            </aside>
+          </article>
+        </section>
+
+        <main class="menu_categorias">
+          <section>
+            <article class="categoria">
+              <img
+                src="./public/icons/Images_web//product1.png"
+                alt="Imagen categoria."
+              />
+              <h4 class="title_categoria">Lámparas LED</h4>
+            </article>
+          </section>
+        </main>
+        <section class="list_productos">
+          <div class="encabezado">
+            <h3>Productos destacados</h3>
+
+            <div class="btnVerTodos">
+              Ver todos
+              <span class="material-symbols-outlined"> trending_flat </span>
             </div>
           </div>
-          <div class="CardProducto">
-            <div class="img_product">
-              <img src="./public/icons/Images_web/poster.jpg" alt="Producto" />
-            </div>
-            <div class="infoProducto">
-              <div class="btnFavorito">
-                <i class="fa-regular fa-heart"></i>
+          <article class="productos">
+            <div class="CardProducto">
+              <div class="img_product">
+                <img
+                  src="./public/icons/Images_web/poster.jpg"
+                  alt="Producto"
+                />
               </div>
-              <h4>Nombre del producto</h4>
-              <div class="calificacionProduct">
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <p>(49)</p>
-              </div>
+              <div class="infoProducto">
+                <div class="btnFavorito">
+                  <i class="fa-regular fa-heart"></i>
+                </div>
+                <h4>Nombre del producto</h4>
+                <div class="calificacionProduct">
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <p>(49)</p>
+                </div>
 
-              <div class="precio">
-                <span class="precio">$99.99</span>
-              </div>
+                <div class="precio">
+                  <span class="precio">$99.99</span>
+                </div>
 
-              <div class="btnAgregarCarrito">
-                <button>
-                  <span class="material-symbols-outlined">
-                    add_shopping_cart
-                  </span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="CardProducto">
-            <div class="img_product">
-              <img src="./public/icons/Images_web/poster.jpg" alt="Producto" />
-            </div>
-            <div class="infoProducto">
-              <div class="btnFavorito">
-                <i class="fa-regular fa-heart"></i>
-              </div>
-              <h4>Nombre del producto</h4>
-              <div class="calificacionProduct">
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <p>(49)</p>
-              </div>
-
-              <div class="precio">
-                <span class="precio">$99.99</span>
-              </div>
-
-              <div class="btnAgregarCarrito">
-                <button>
-                  <span class="material-symbols-outlined">
-                    add_shopping_cart
-                  </span>
-                </button>
+                <div class="btnAgregarCarrito">
+                  <button>
+                    <span class="material-symbols-outlined">
+                      add_shopping_cart
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
-      </section>
+          </article>
+        </section>
+      </div>
       <section class="caja_servicios">
         <div class="servicio">
           <span class="material-symbols-outlined"> credit_card </span>
@@ -483,6 +519,7 @@
           </div>
         </div>
       </section>
+
       <footer class="footer_pag">
         <div class="footer_info">
           <!-- Información -->
@@ -614,6 +651,32 @@
           </div>
         </div>
       </footer>
+      <!--Ventanas emergentes-->
+
+      <section class="ventanaCuenta_Menu">
+        <div class="cuerpo_menu_cuenta">
+          <div class="opciones_ventana">
+            <button id="cerrar_ventanaCuenta">
+              <span class="material-symbols-outlined"> close </span>
+            </button>
+          </div>
+          <div class="contenido_cuenta_v">
+            <div class="encabezado_menu_cuenta">
+              <img
+                src="./public/icons/Images_web/sin_foto_perfil.jpg"
+                alt="Imagen de perfil"
+              />
+              <div>
+                <h4 class="nombre_usuario">Usuario</h4>
+                <small class="correo_usuario" style="font-weight: 450"
+                  >Correo</small
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div id="toast_contenedor"></div>
     </div>
     <script type="module" src="./public/js/main.js"></script>
   </body>

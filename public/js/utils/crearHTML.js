@@ -38,7 +38,7 @@ function crearProductDestac(conten, datos) {
               </div>
 
               <div class="btnAgregarCarrito">
-                <button data-id="${id}">
+                <button class="btnCarrito" data-id="${id}">
                   <span class="material-symbols-outlined">
                     add_shopping_cart
                   </span>

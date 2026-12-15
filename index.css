@@ -10,6 +10,10 @@
   --paddingReponsive: 15px 10px;
 }
 
+.contenidoCentral {
+  transition: 0.3s ease-in-out;
+}
+
 .menu_flotante {
   transform: translateY(-100px);
   transition: 0.9s ease-in-out;
@@ -216,6 +220,7 @@
 }
 
 .CardProducto {
+  transition: 0.4s ease-out;
   margin-top: 15px;
   background: var(--colorBlanco);
   border-radius: 10px;
@@ -512,9 +517,499 @@
     opacity 0.2s;
 }
 
+.VerProducto {
+  width: 100%;
+  padding: 0px 18px;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #202124;
+}
+
+.VerProducto *,
+.VerProducto *::before,
+.VerProducto *::after {
+  box-sizing: border-box;
+}
+
+.VerProducto .vpProducto-contenedor {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "galeria informacion compra"
+    "comentarios comentarios opiniones";
+  gap: 12px;
+}
+
+.VerProducto .vpProducto-galeria {
+  grid-area: galeria;
+  position: relative;
+  width: 500px;
+  min-height: 230px;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f8f8;
+  border: 1px solid #e7e7eb;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.VerProducto .vpProducto-imagenPrincipal {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+
+.VerProducto .vpProducto-imagenPrincipal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.VerProducto .vpProducto-imagenPrincipal img:hover {
+  transform: scale(1.04);
+}
+
+.VerProducto .vpProducto-flecha {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #292929;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: background 0.2s ease;
+}
+
+.VerProducto .vpProducto-flecha:hover {
+  background: #eeeeee;
+}
+
+.VerProducto .vpProducto-flechaAnterior {
+  left: 12px;
+}
+
+.VerProducto .vpProducto-flechaSiguiente {
+  right: 12px;
+}
+
+.VerProducto .vpProducto-miniaturas {
+  display: none;
+}
+
+/* ==========================================
+   INFORMACIÓN DEL PRODUCTO
+========================================== */
+
+.VerProducto .vpProducto-informacion {
+  grid-area: informacion;
+  min-width: 0;
+  padding: 2px 3px;
+}
+
+.VerProducto .vpProducto-etiqueta {
+  display: inline-block;
+  color: #f08a00;
+  background: #fff4e5;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 5px;
+  margin-bottom: 6px;
+}
+
+.VerProducto .vpProducto-informacion h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #171717;
+}
+
+.VerProducto .vpProducto-calificacion {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.VerProducto .vpProducto-calificacion .material-symbols-outlined {
+  font-size: 15px;
+  color: #f5b800;
+  font-variation-settings: "FILL" 1;
+}
+
+.VerProducto .vpProducto-puntuacion {
+  font-weight: 600;
+  font-size: 16px;
+  color: #666;
+  margin-left: 5px;
+}
+
+.VerProducto .vpProducto-totalResenas {
+  font-size: 12px;
+  color: #727272;
+}
+
+.VerProducto .vpProducto-precio {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 7px;
+}
+
+.VerProducto .vpProducto-precio strong {
+  font-size: 26px;
+  color: #4268d5;
+}
+
+.VerProducto .vpProducto-precio del {
+  font-size: 12px;
+  color: #727272;
+}
+
+.VerProducto .vpProducto-descuento {
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 20px;
+  background: #4268d5;
+  color: white;
+}
+
+.VerProducto .vpProducto-descripcion {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #2e2e2e;
+  margin: 0 0 12px;
+}
+
+.VerProducto .vpProducto-caracteristicas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.VerProducto .vpProducto-caracteristica {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.VerProducto .vpProducto-caracteristica .material-symbols-outlined {
+  font-size: 23px;
+  color: #555;
+}
+
+.VerProducto .vpProducto-caracteristica p {
+  font-family: "Roboto", sans-serif;
+  margin: 0;
+  font-size: 14px;
+  color: #777;
+}
+
+.VerProducto .vpProducto-caracteristica strong {
+  color: #454545;
+}
+
+.VerProducto .vpProducto-compra {
+  grid-area: compra;
+  width: 300px;
+  padding: 13px;
+  background: #fff;
+  border: 1px solid #e9e9ed;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.VerProducto .vpProducto-compraEncabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.VerProducto .vpProducto-compraEncabezado strong {
+  font-size: 22px;
+  color: #4268d5;
+}
+
+.VerProducto .vpProducto-estadoStock {
+  font-size: 10px;
+  color: #444;
+}
+
+.VerProducto .vpProducto-labelCantidad {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+}
+
+.VerProducto .vpProducto-controlCantidad {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  height: 39px;
+  border: 1px solid #dedee2;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.VerProducto .vpProducto-controlCantidad button {
+  width: 37px;
+  height: 100%;
+  border: none;
+  background: #fff;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.VerProducto .vpProducto-controlCantidad span {
+  min-width: 28px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.VerProducto .vpProducto-btnPedido,
+.VerProducto .vpProducto-btnFavorito,
+.VerProducto .vpProducto-btnResena {
+  width: 100%;
+  min-height: 37px;
+  border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.VerProducto .vpProducto-btnPedido {
+  background: #08091f;
+  color: #fff;
+  border: 1px solid #08091f;
+}
+
+.VerProducto .vpProducto-btnPedido:hover {
+  background: #252743;
+}
+
+.VerProducto .vpProducto-btnFavorito {
+  background: #fff;
+  color: #333;
+  border: 1px solid #cfcfd3;
+}
+
+.VerProducto .vpProducto-btnFavorito:hover {
+  background: #f8f8f8;
+  border-color: #f08a00;
+}
+
+.VerProducto .vpProducto-btnPedido .material-symbols-outlined,
+.VerProducto .vpProducto-btnFavorito .material-symbols-outlined {
+  font-size: 22px;
+}
+
+.VerProducto .vpProducto-avisoStock {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  margin-top: 3px;
+  border-radius: 8px;
+  background: #f1f6ff;
+}
+
+.VerProducto .vpProducto-avisoStock > .material-symbols-outlined {
+  color: #5876d7;
+  font-size: 22px;
+}
+
+.VerProducto .vpProducto-avisoStock strong {
+  display: block;
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 3px;
+}
+
+.VerProducto .vpProducto-avisoStock p {
+  margin: 0;
+  font-size: 12px;
+  color: #777;
+  line-height: 1.4;
+}
+
+/* ==========================================
+   COMENTARIOS
+========================================== */
+
+.VerProducto .vpProducto-comentarios {
+  grid-area: comentarios;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e9e9ed;
+  border-radius: 13px;
+  padding: 15px;
+}
+
+.VerProducto .vpProducto-comentarios h3,
+.VerProducto .vpProducto-opiniones h3 {
+  margin: 0 0 15px;
+  font-size: 14px;
+  color: #292929;
+}
+
+.VerProducto .vpProducto-resena {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.VerProducto .vpProducto-resenaUsuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.VerProducto .vpProducto-resenaUsuario img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.VerProducto .vpProducto-resenaUsuario strong {
+  font-size: 14px;
+}
+
+.VerProducto .vpProducto-resenaEstrellas {
+  margin-top: 3px;
+  color: #f5b800;
+  font-size: 15px;
+}
+
+.VerProducto .vpProducto-resenaEstrellas span {
+  color: #999;
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+.VerProducto .vpProducto-textoResena {
+  margin: 10px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #666;
+}
+
+.VerProducto .vpProducto-resenaUtilidad {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.VerProducto .vpProducto-resenaUtilidad span {
+  font-size: 12px;
+  color: #555;
+  margin-right: 5px;
+}
+
+.VerProducto .vpProducto-resenaUtilidad button {
+  padding: 4px 10px;
+  border: 1px solid #dedee2;
+  background: white;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ==========================================
+   OPINIONES GENERALES
+========================================== */
+
+.VerProducto .vpProducto-opiniones {
+  grid-area: opiniones;
+  min-width: 0;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #e9e9ed;
+  border-radius: 13px;
+}
+
+.VerProducto .vpProducto-resumenCalificacion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.VerProducto .vpProducto-resumenCalificacion strong {
+  font-size: 23px;
+  color: #111;
+}
+
+.VerProducto .vpProducto-estrellasGrandes {
+  color: #f5b800;
+  font-size: 21px;
+  letter-spacing: -2px;
+}
+
+.VerProducto .vpProducto-totalOpiniones {
+  margin: 5px 0 15px;
+  font-size: 13px;
+  color: #999;
+}
+
+.VerProducto .vpProducto-btnResena {
+  background: #fff;
+  border: 1px solid #cfcfd3;
+  color: #333;
+}
+
+.VerProducto .vpProducto-btnResena:hover {
+  background: #f7f7f7;
+  border-color: #f08a00;
+}
+
 /* Responsive */
 
 @media (max-width: 992px) {
+  .VerProducto .vpProducto-contenedor {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "galeria informacion"
+      "compra compra"
+      "comentarios opiniones";
+  }
+
+  .VerProducto .vpProducto-compra {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .VerProducto .vpProducto-avisoStock {
+    margin: 0;
+  }
+
   .footer_info {
     grid-template-columns: 1fr;
     gap: 50px;
@@ -670,5 +1165,39 @@
   .input_email_suscribir,
   .input_email_suscribir::placeholder {
     font-size: 14px;
+  }
+  .VerProducto {
+    padding-top: 8px;
+  }
+
+  .VerProducto .vpProducto-contenedor {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "galeria"
+      "informacion"
+      "compra"
+      "opiniones"
+      "comentarios";
+    gap: 12px;
+  }
+
+  .VerProducto .vpProducto-galeria {
+    width: 100%;
+    height: 280px;
+  }
+
+  .VerProducto .vpProducto-informacion h2 {
+    font-size: 20px;
+  }
+
+  .VerProducto .vpProducto-compra {
+    width: 100%;
+    display: flex;
+    padding: 15px;
+  }
+
+  .VerProducto .vpProducto-comentarios,
+  .VerProducto .vpProducto-opiniones {
+    padding: 13px;
   }
 }
