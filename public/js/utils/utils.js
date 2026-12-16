@@ -157,3 +157,30 @@ export class CreateLoader {
     this.loader.classList.remove("mostrar");
   }
 }
+
+export class loader_tienda {
+  constructor(selector) {
+    this.loader = document.querySelector(selector);
+  }
+
+  mostrarLoader() {
+    if (!this.loader) return false;
+
+    this.loader.classList.add("mostrar");
+    return true;
+  }
+
+  ocultarLoader() {
+    if (!this.loader) return false;
+
+    this.loader.classList.remove("mostrar");
+    return true;
+  }
+}
+
+export function volverAlInicio() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+}

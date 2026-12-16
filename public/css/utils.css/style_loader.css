@@ -221,3 +221,90 @@
     animation: none;
   }
 }
+/* ==========================================
+   LOADER GOOGLE
+========================================== */
+
+.loaderGoogle {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  background: #e8e8e8;
+}
+
+.loaderGoogle.mostrar {
+  display: block;
+}
+
+.loaderGoogle-barra {
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 38%;
+  height: 100%;
+  background: #4285f4;
+  border-radius: 10px;
+  animation: movimientoGoogle 1.5s ease-in-out infinite;
+}
+
+@keyframes movimientoGoogle {
+  0% {
+    left: -35%;
+    width: 35%;
+  }
+
+  50% {
+    width: 45%;
+  }
+
+  100% {
+    left: 100%;
+    width: 35%;
+  }
+}
+
+/* ==========================================
+   LOADER LAYOUT
+========================================== */
+
+.loaderLayout {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  background-color: rgba(236, 236, 236, 0.938);
+  backdrop-filter: blur(5px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9998;
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+/* Activar loader de pantalla completa */
+.loaderLayout.mostrar {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.loaderLayout p {
+  margin: auto;
+  font-size: 12px;
+  font-weight: 500;
+  color: #333;
+}

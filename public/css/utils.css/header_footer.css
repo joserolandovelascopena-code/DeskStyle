@@ -269,6 +269,10 @@ textarea {
   scale: 0.98;
 }
 
+.opcio_selector:has(.btnVolver_vp.mostrar) #btn_categorias {
+  display: none;
+}
+
 .opcio_selector a {
   border-bottom: solid 2px transparent;
   transition: 0.1s linear;
