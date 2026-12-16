@@ -88,6 +88,12 @@
   </head>
   <body>
     <div class="main_container">
+      <div class="loaderGoogle">
+        <div class="loaderGoogle-barra"></div>
+      </div>
+      <div class="loaderLayout">
+        <p>Cargando producto...</p>
+      </div>
       <div class="menu_flotante">
         <img src="./public/icons/logo.png" alt="logo" />
         <div class="list_manu_flotante">
@@ -119,7 +125,6 @@
           </button>
         </div>
       </div>
-
       <hearder class="nav_menu">
         <ul class="menu_social">
           <li class="opccion_social">
@@ -186,9 +191,14 @@
         <nav class="menu_paginas">
           <ul>
             <li class="opcio_selector">
-              <button id="btn_categorias">
+              <button id="btn_categorias" class="btn_categorias_op">
                 <span class="material-symbols-outlined"> menu_open </span>
                 Categorias
+              </button>
+
+              <button class="btnVolver_vp" id="btnVolver_vp">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Inicio
               </button>
             </li>
             <li class="opcio_selector">
@@ -265,7 +275,7 @@
             <div class="vpProducto-informacion">
               <span class="vpProducto-etiqueta">Producto destacado</span>
 
-              <h2 id="vpProducto-nombre">Organizador de escritorio</h2>
+              <h2 id="vpProducto-nombre">Producto sin nombre</h2>
 
               <div class="vpProducto-calificacion">
                 <span class="material-symbols-outlined">star</span>
@@ -663,6 +673,7 @@
           <div class="contenido_cuenta_v">
             <div class="encabezado_menu_cuenta">
               <img
+                id="avatar_usuario"
                 src="./public/icons/Images_web/sin_foto_perfil.jpg"
                 alt="Imagen de perfil"
               />
