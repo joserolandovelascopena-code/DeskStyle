@@ -119,8 +119,33 @@ export async function updatePassword(newPass) {
     throw new Error("La contraseña debe tener al menos 8 caracteres.");
   }
 
-  const { data, error } = await supabase.auth.updateUser({
+  const { data: userData, error: userError } = await supabase.auth.getUser();
+  if (userError || !userData?.user) {
+    throw new Error("No se pudo obtener la sesión del usuario.");
+  }
+
+  const currentUser = userData.user;
+  const nombreUsuario =
+    currentUser.user_metadata?.nombreUsuario ||
+    currentUser.user_metadata?.full_name ||
+    currentUser.user_metadata?.fullName ||
+    currentUser.email?.split("@")[0] ||
+    "";
+
+  const horaActual = new Intl.DateTimeFormat("es-SV", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(new Date());
+
+  const { data: updatedUser, error } = await supabase.auth.updateUser({
     password: newPass,
+    options: {
+      data: {
+        nombreUsuario,
+        hora: horaActual,
+      },
+    },
   });
 
   if (error) {
@@ -135,7 +160,7 @@ export async function updatePassword(newPass) {
     );
   }
 
-  return data;
+  return updatedUser;
 }
 
 export async function loginAdmin(email, password) {

@@ -2,6 +2,11 @@ import { request_store } from "./repositories/request.store.js";
 import { crearProductDestac, crearCategsEnlaces } from "./utils/crearHTML.js";
 import { enMemoriaDatosUsuario } from "./eventosInicio.js";
 import { obtenerProductosEnMemoria } from "./eventosInicio.js";
+import { loader_tienda } from "./utils/utils.js";
+
+const loaderTienda = new loader_tienda(".loaderGoogle");
+const loaderPantalla = new loader_tienda(".loaderLayout");
+
 const store = {
   async perfiUsuario() {
     try {
@@ -33,6 +38,17 @@ const store = {
   async cargarListaProductos() {
     const productos = await request_store.cargarListaProductos();
     obtenerProductosEnMemoria(productos);
+  },
+
+  async cargarProductosRecomendados(categoria) {
+    try {
+      const productos = await request_store.productRecomen(categoria, 50);
+      crearProductDestac(".productos", productos);
+      loaderTienda.ocultarLoader();
+      loaderPantalla.ocultarLoader();
+    } catch {
+      console.error(error);
+    }
   },
 
   async storeInit() {

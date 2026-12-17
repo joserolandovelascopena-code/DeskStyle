@@ -131,19 +131,19 @@ function renderizarProducto(cont, producto) {
               <div class="vpProducto-miniaturas">
                 <button class="vpProducto-miniatura vpProducto-miniaturaActiva">
                   <img
-                    src="./public/icons/Images_web/producto.png"
+                    src="./public/icons/Images_web/poster.jpg"
                     alt="Vista 1"
                   />
                 </button>
                 <button class="vpProducto-miniatura">
                   <img
-                    src="./public/icons/Images_web/producto.png"
+                    src="./public/icons/Images_web/poster.jpg"
                     alt="Vista 2"
                   />
                 </button>
                 <button class="vpProducto-miniatura">
                   <img
-                    src="./public/icons/Images_web/producto.png"
+                    src="./public/icons/Images_web/poster.jpg"
                     alt="Vista 3"
                   />
                 </button>
@@ -167,7 +167,7 @@ function renderizarProducto(cont, producto) {
               </div>
 
               <div class="vpProducto-precio">
-                <strong id="vpProducto-precioActual">${precio}</strong>
+                <strong id="vpProducto-precioActual">$${precio}</strong>
                 <del id="vpProducto-precioAnterior">$5.50</del>
                 <span class="vpProducto-descuento">Ahorra $2.00</span>
               </div>
@@ -202,7 +202,7 @@ function renderizarProducto(cont, producto) {
             <!-- Panel de compra -->
             <aside class="vpProducto-compra">
               <div class="vpProducto-compraEncabezado">
-                <strong id="vpProducto-precioCompra">${precio}</strong>
+                <strong id="vpProducto-precioCompra">$${precio}</strong>
                 <span class="vpProducto-estadoStock">En stock: ${stock}</span>
               </div>
 
@@ -280,6 +280,19 @@ function renderizarProducto(cont, producto) {
             </aside>
           </div>
    </section>
+
+     <section class="list_productos">
+          <div class="encabezado">
+         <h3>Productos que podrian interezarte</h3>
+
+            <div class="btnVerTodos">
+              Ver todos
+              <span class="material-symbols-outlined"> trending_flat </span>
+            </div>
+          </div>
+          <article class="productos">
+          </article>
+      </section>
           `;
 }
 
