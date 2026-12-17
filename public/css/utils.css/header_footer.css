@@ -181,6 +181,31 @@ textarea {
   gap: 40px;
 }
 
+#btnIniciarSesion {
+  padding: 8px 12px;
+  color: #ffffff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.25s ease;
+}
+
+#btnIniciarSesion:hover {
+  background: #dfdede;
+  color: #3f3f3f;
+}
+#btnIniciarSesion i {
+  color: var(--colorPrimario);
+  font-size: 20px;
+}
+
+#btnIniciarSesion a {
+  color: var(--colorPrimario);
+}
+
 #btnRegistrarme {
   padding: 8px 12px;
   background: var(--colorAcento);

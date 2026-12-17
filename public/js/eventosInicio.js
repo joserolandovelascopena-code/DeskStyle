@@ -15,26 +15,26 @@ export function obtenerProductosEnMemoria(productos) {
   console.log("Productos en memoria:", productosEmemoria);
 }
 
-const contenidoCental = document.querySelector(".contenidoCentral");
+const contenidoCentral = document.querySelector(".contenidoCentral");
 
 const btnVolver_vp = document.getElementById("btnVolver_vp");
 
 btnVolver_vp.addEventListener("click", () => {
   const estrunctura = renderizarInicio();
-  contenidoCental.innerHTML = estrunctura;
+  contenidoCentral.innerHTML = estrunctura;
   store.storeInit();
   btnVolver_vp.classList.remove("mostrar");
 });
 
-contenidoCental.addEventListener("click", (event) => {
+contenidoCentral.addEventListener("click", (event) => {
   const btnAgregarCarrito = event.target.closest(".btnCarrito");
 
   if (!btnAgregarCarrito) return;
 
-  const idProducto = btnAgregarCarrito.dataset.id;
-
   loaderTienda.mostrarLoader();
   loaderPantalla.mostrarLoader();
+
+  const idProducto = btnAgregarCarrito.dataset.id;
 
   id_producto = idProducto;
 
@@ -61,6 +61,7 @@ export function abrirProducto(id_producto) {
   );
 
   console.log("Producto seleccionado:", productoSeleccionado);
+
   if (!productoSeleccionado || productos.length === 0) {
     mostrarToast(
       "Error:",
@@ -71,19 +72,9 @@ export function abrirProducto(id_producto) {
   }
 
   renderizarProducto(".contenidoCentral", productoSeleccionado);
-
-  mostrarToast(
-    "Producto seleccionado:",
-    `Has seleccionado el producto: ${productoSeleccionado.nombre}`,
-    "exito",
-  );
+  store.cargarProductosRecomendados(productoSeleccionado.categoria.nombre);
 
   volverAlInicio();
-
-  setTimeout(() => {
-    loaderTienda.ocultarLoader();
-    loaderPantalla.ocultarLoader();
-  }, 500);
 }
 
 const venCuenta = document.querySelector(".ventanaCuenta_Menu");
@@ -127,12 +118,14 @@ async function configurarFotoPerfil(datosUsuario) {
 
 function enMemoriaDatosUsuario(datos) {
   if (!datos) {
+    document.getElementById("btnIniciarSesion").style.display = "flex";
     document.getElementById("btnRegistrarme").style.display = "flex";
     abrirVentaCuenta.style.display = "none";
 
     return;
   } else {
     abrirVentaCuenta.style.display = "flex";
+    document.getElementById("btnIniciarSesion").style.display = "none";
     document.getElementById("btnRegistrarme").style.display = "none";
   }
 

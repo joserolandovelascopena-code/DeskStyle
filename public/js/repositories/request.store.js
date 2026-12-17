@@ -31,7 +31,7 @@ const request_store = {
     return data;
   },
 
-  async productDestacados() {
+  async productDestacados(limit = 10) {
     const { data: productos, error: productoError } = await supabase
       .from("productos")
       .select(
@@ -48,7 +48,46 @@ const request_store = {
       )
       .eq("producto_detalle.estadoproduct", "activo")
       .order("actualizado", { ascending: false })
-      .limit(8);
+      .limit(limit);
+
+    if (productoError) {
+      throw new Error(productoError.message);
+    }
+
+    const listaProductos = productos.map((producto) => {
+      const { data } = supabase.storage
+        .from("productos")
+        .getPublicUrl(producto.url_img_product);
+
+      return {
+        ...producto,
+        publicUrl: `${data.publicUrl}?v=${producto.actualizado}`,
+      };
+    });
+
+    return listaProductos;
+  },
+
+  async productRecomen(categoria, limit = 10) {
+    const { data: productos, error: productoError } = await supabase
+      .from("productos")
+      .select(
+        `*,   
+    categoria:categorias!inner(id_categoria, nombre),
+    detalle:producto_detalle!inner(
+      peso, 
+      material, 
+      largo, 
+      alto, 
+      ancho, 
+      estadoproduct
+    )`,
+      )
+      .eq("producto_detalle.estadoproduct", "activo")
+      .order("actualizado", { ascending: false })
+      .limit(limit)
+      .eq("producto_detalle.estadoproduct", "activo")
+      .eq("categorias.nombre", categoria);
 
     if (productoError) {
       throw new Error(productoError.message);

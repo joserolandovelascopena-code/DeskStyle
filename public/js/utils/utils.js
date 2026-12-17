@@ -181,6 +181,5 @@ export class loader_tienda {
 export function volverAlInicio() {
   window.scrollTo({
     top: 0,
-    behavior: "smooth",
   });
 }
