@@ -3,8 +3,11 @@ import { mostrarToast } from "../../admin/js/utils/toast.js";
 import { renderizarProducto, renderizarInicio } from "./utils/crearHTML.js";
 import { loader_tienda, volverAlInicio } from "./utils/utils.js";
 import { supabase } from "../../db/supabase.js";
+
 let id_producto = null;
 let id_categoria = null;
+let enInventarioProducto = null;
+let precioCarrito = null;
 
 let productosEmemoria = [];
 const loaderTienda = new loader_tienda(".loaderGoogle");
@@ -60,21 +63,103 @@ export function abrirProducto(id_producto) {
     (p) => p.id_producto === parseInt(id_producto),
   );
 
-  console.log("Producto seleccionado:", productoSeleccionado);
-
-  if (!productoSeleccionado || productos.length === 0) {
-    mostrarToast(
-      "Error:",
-      "No se encontró el producto con el ID proporcionado.",
-      "error",
-    );
+  // Validar antes de acceder a sus propiedades
+  if (!productoSeleccionado) {
+    mostrarToast("Error:", "No se encontró el producto solicitado.", "error");
     return;
   }
 
+  console.log("Producto seleccionado:", productoSeleccionado);
+
+  // Construir el nuevo HTML
   renderizarProducto(".contenidoCentral", productoSeleccionado);
+
+  // Crear una nueva instancia para el producto seleccionado
+  precioCarrito = new CalcularPrecioCarrito(
+    "aumentar-cantidad",
+    "disminuir-cantidad",
+    "vpProducto-cantidad",
+    "vpProducto-precioCompra",
+    productoSeleccionado.precio,
+    productoSeleccionado.stock,
+  );
+
   store.cargarProductosRecomendados(productoSeleccionado.categoria.nombre);
 
   volverAlInicio();
+}
+
+class CalcularPrecioCarrito {
+  constructor(btnMas, btnMenos, textoCant_P, total_dinero, precio, inventario) {
+    this.precio = Number(precio) || 0;
+    this.inventario = Number(inventario) || 0;
+
+    this.cantProduct = this.inventario > 0 ? 1 : 0;
+
+    this.btnMas = document.getElementById(btnMas);
+    this.btnMenos = document.getElementById(btnMenos);
+    this.textoCant_P = document.getElementById(textoCant_P);
+    this.total_dinero = document.getElementById(total_dinero);
+
+    this.inicializar();
+  }
+
+  inicializar() {
+    if (
+      !this.btnMas ||
+      !this.btnMenos ||
+      !this.textoCant_P ||
+      !this.total_dinero
+    ) {
+      console.error("No se encontraron los elementos del carrito.");
+      return;
+    }
+
+    this.btnMas.addEventListener("click", () => {
+      this.agregarProductos();
+    });
+
+    this.btnMenos.addEventListener("click", () => {
+      this.quitarProductos();
+    });
+
+    this.actualizarInterfaz();
+  }
+
+  calcularTotal() {
+    return this.precio * this.cantProduct;
+  }
+
+  agregarProductos() {
+    if (this.cantProduct >= this.inventario) {
+      mostrarToast(
+        "Inventario:",
+        "No hay más unidades disponibles.",
+        "warning",
+      );
+      return;
+    }
+
+    this.cantProduct++;
+    this.actualizarInterfaz();
+  }
+
+  quitarProductos() {
+    if (this.cantProduct <= 1) return;
+
+    this.cantProduct--;
+    this.actualizarInterfaz();
+  }
+
+  actualizarInterfaz() {
+    this.textoCant_P.textContent = this.cantProduct;
+
+    this.total_dinero.textContent = `$${this.calcularTotal().toFixed(2)}`;
+
+    this.btnMas.disabled = this.cantProduct >= this.inventario;
+
+    this.btnMenos.disabled = this.cantProduct <= 1;
+  }
 }
 
 const venCuenta = document.querySelector(".ventanaCuenta_Menu");

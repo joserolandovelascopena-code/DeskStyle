@@ -209,9 +209,23 @@ function renderizarProducto(cont, producto) {
               <label class="vpProducto-labelCantidad">Cantidad:</label>
 
               <div class="vpProducto-controlCantidad">
-                <button type="button" aria-label="Disminuir cantidad">−</button>
-                <span id="vpProducto-cantidad">1</span>
-                <button type="button" aria-label="Aumentar cantidad">+</button>
+               <button
+                  id="disminuir-cantidad"
+                  type="button"
+                  aria-label="Disminuir cantidad"
+                >
+                  <span class="material-symbols-outlined"> remove </span>
+                </button>
+
+                <p id="vpProducto-cantidad">1</p>
+
+                <button
+                  id="aumentar-cantidad"
+                  type="button"
+                  aria-label="Aumentar cantidad"
+                >
+                  <span class="material-symbols-outlined"> add </span>
+                </button>
               </div>
 
               <button class="vpProducto-btnPedido">
