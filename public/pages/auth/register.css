@@ -490,6 +490,10 @@ input {
     flex-direction: column;
   }
 
+  .contendido_login {
+    width: 100%;
+  }
+
   .columnaIzquier {
     min-height: auto;
     padding: 45px 20px;

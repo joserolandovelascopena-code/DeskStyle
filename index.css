@@ -801,12 +801,27 @@
   background: #fff;
   font-size: 19px;
   cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.VerProducto .vpProducto-controlCantidad input {
+  border: none;
+  padding: 5px 2px;
+  width: 40px;
+  text-align: center;
+}
+.VerProducto .vpProducto-controlCantidad input:focus {
+  outline: none;
 }
 
 .VerProducto .vpProducto-controlCantidad span {
-  min-width: 28px;
   text-align: center;
-  font-size: 13px;
+  font-size: 22px;
+}
+
+.VerProducto .vpProducto-controlCantidad span:active {
+  scale: 0.9;
 }
 
 .VerProducto .vpProducto-btnPedido,
