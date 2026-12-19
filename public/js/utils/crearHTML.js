@@ -411,7 +411,7 @@ function renderizarProductosGuardados(conten, datos) {
     const id = p.id_guardado || 0;
     const id_producto = p.id_producto || 0;
     const descripcion = p.producto.descripcion || "Sin descripción";
-    const fecha = p.registrado || "Sin fecha";
+    const fecha = formatearFecha(p.registrado) || "Sin fecha";
 
     producto.innerHTML = `
               <img
@@ -420,11 +420,11 @@ function renderizarProductosGuardados(conten, datos) {
               />
               <div>
                 <div class="btnGuardarProd">
-                  <p>${fecha}</p>
+                  <p>Guardado: ${fecha}</p>
                   <i class="fa-solid fa-heart guardActivo"></i>
                 </div>
-                <h4 style="margin-bottom: 4px">${nombre}</h4>
-                <p style="margin-bottom: 4px">
+                <h4  style="margin-bottom: 4px">${nombre}</h4>
+                <p class="descrip_Guardado" style="margin-bottom: 4px">
                  ${descripcion}
                 </p>
                 <div class="calificacionProduct_guardado">
@@ -455,6 +455,15 @@ function renderizarProductosGuardados(conten, datos) {
   });
 
   contenedor.appendChild(fragmento);
+}
+
+function formatearFecha(fecha) {
+  return new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(fecha));
 }
 
 export {

@@ -14,6 +14,7 @@
 }
 .header_listcg {
   display: flex;
+  align-items: center;
   gap: 10px;
   background: var(--colorTerciario);
   border-radius: 10px;
@@ -46,6 +47,7 @@
   position: relative;
   display: grid;
   grid-template-columns: 30% auto;
+  gap: 10px;
   padding: var(--paddingSite);
   box-shadow: 3px 4px 5px gainsboro;
   border-radius: 10px;
@@ -133,4 +135,43 @@
 .agregarCarritoGuardado:hover {
   background-color: #da7401;
   color: var(--colorBlanco);
+}
+
+@media (max-width: 600px) {
+  .header_listcg h3 {
+    font-size: 16px;
+  }
+  .guardos_listcg {
+    grid-template-columns: 1fr;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+
+  .producto_guarado img {
+    height: 140px;
+  }
+
+  .producto_guarado {
+    background: #ffffff;
+    grid-template-columns: 30% auto;
+  }
+  .producto_guarado h4 {
+    font-size: 15px;
+  }
+
+  .descrip_Guardado {
+    font-size: 14px;
+    padding-bottom: 5px;
+  }
+  .btnGuardarProd p {
+    font-size: 12px;
+    color: #a4a8af;
+  }
+
+  .btnElimGuardado,
+  .agregarCarritoGuardado {
+    padding: 4px 8px;
+    font-size: 13px;
+  }
 }
