@@ -29,41 +29,18 @@ export async function login(email, password) {
     if (error.message.includes("Invalid login credentials")) {
       throw new Error("Correo o contraseña incorrectos.");
     }
+
     if (error.message.includes("Email not confirmed")) {
       throw new Error(
         "Debes confirmar tu correo electrónico antes de ingresar.",
       );
     }
+
     if (error.message.includes("Too many requests")) {
       throw new Error("Demasiados intentos fallidos. Intenta más tarde.");
     }
 
     throw new Error("Ocurrió un error al iniciar sesión. Inténtalo de nuevo.");
-  }
-
-  const user = data.user;
-
-  const { data: perfil, error: perfilError } = await supabase
-    .from("perfil")
-    .select("id_perfil")
-    .eq("id_auth", user.id)
-    .maybeSingle();
-
-  if (perfilError) {
-    console.error("Error al consultar perfil:", perfilError.message);
-  }
-
-  if (!perfil) {
-    const nombreUsuario =
-      user.user_metadata?.fullName ||
-      user.user_metadata?.full_name ||
-      user.email.split("@")[0];
-
-    const { error: insertError } = await supabase.from("perfil").insert({
-      id_auth: user.id,
-      nombre: nombreUsuario,
-      correo: user.email,
-    });
   }
 
   return data;
@@ -209,6 +186,31 @@ export async function logoutAdmin() {
   } catch (error) {
     loaderToast = mostrarToast(
       "Error al cerrar sesión de administrador:",
+      error.message || error,
+      "loader",
+    );
+  }
+}
+
+export async function logoutUsuario() {
+  let loaderToast;
+
+  try {
+    loaderToast = mostrarToast(
+      "Cerrando sesión",
+      "Procesando la solicitud...",
+      "loader",
+    );
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+
+    window.location.href = new URL(
+      "../public/pages/auth/login.html",
+      import.meta.url,
+    ).href;
+  } catch (error) {
+    loaderToast = mostrarToast(
+      "Error al cerrar sesión:",
       error.message || error,
       "loader",
     );

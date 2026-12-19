@@ -1,5 +1,9 @@
 import { request_store } from "./repositories/request.store.js";
-import { crearProductDestac, crearCategsEnlaces } from "./utils/crearHTML.js";
+import {
+  crearProductDestac,
+  crearCategsEnlaces,
+  crearContProductosGuardos,
+} from "./utils/crearHTML.js";
 import { enMemoriaDatosUsuario } from "./eventosInicio.js";
 import { obtenerProductosEnMemoria } from "./eventosInicio.js";
 import { loader_tienda } from "./utils/utils.js";
@@ -12,6 +16,7 @@ const store = {
     try {
       const perfil = await request_store.obtenerPerfil();
       enMemoriaDatosUsuario(perfil);
+      console.log(await request_store.obtenerProductosGuardados());
     } catch (error) {
       console.error(error);
     }
@@ -46,8 +51,38 @@ const store = {
       crearProductDestac(".productos", productos);
       loaderTienda.ocultarLoader();
       loaderPantalla.ocultarLoader();
-    } catch {
+    } catch (error) {
       console.error(error);
+    }
+  },
+
+  async guardarElProducto(id_producto, id_perfil) {
+    if (!id_producto || !id_perfil) {
+      return false;
+    }
+
+    const objetoGuardado = {
+      idProducto: id_producto,
+      usuario: id_perfil,
+    };
+
+    try {
+      await request_store.registrarEnProductosGuardados(objetoGuardado);
+      return true;
+    } catch (error) {
+      console.error("Error al guardar producto.", error);
+      return false;
+    }
+  },
+
+  async obtenerListProductosGuarados() {
+    try {
+      const lista = await request_store.obtenerProductosGuardados();
+      crearContProductosGuardos(".contenidoCentral", lista);
+      return true;
+    } catch (error) {
+      console.error("Ocurrio un problema.", error);
+      return false;
     }
   },
 

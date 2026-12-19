@@ -1,5 +1,7 @@
 import { supabase } from "../../../db/supabase.js";
 
+let id_usuario = null;
+
 const request_store = {
   async obtenerPerfil() {
     const { data: session, error: sessionError } =
@@ -26,6 +28,10 @@ const request_store = {
     if (error) {
       console.error("Error al cargar el perfil:", error.message);
       return null;
+    }
+
+    if (data) {
+      id_usuario = data.id_perfil;
     }
 
     return data;
@@ -161,6 +167,58 @@ const request_store = {
       return {
         ...producto,
         publicUrl: `${data.publicUrl}?v=${producto.actualizado}`,
+      };
+    });
+
+    return listaProductos;
+  },
+
+  async registrarEnProductosGuardados(producto) {
+    const { data, error: productoError } = await supabase
+      .from("guardado_producto")
+      .insert({
+        id_perfil: producto.usuario,
+        id_producto: producto.idProducto,
+      });
+
+    if (productoError) {
+      throw new Error(productoError.message);
+    }
+  },
+
+  async obtenerProductosGuardados() {
+    if (!id_usuario) {
+      return false;
+    }
+    const { data: productos, error: productoError } = await supabase
+      .from("guardado_producto")
+      .select(
+        `*,
+        producto:productos!inner(
+          id_producto,
+          nombre,
+          precio,
+          url_img_product,
+          descripcion,
+          categoria:categorias(id_categoria, nombre)
+        )`,
+      )
+      .eq("id_perfil", id_usuario);
+
+    if (productoError) {
+      throw new Error(productoError.message);
+    }
+    const listaProductos = productos.map((product) => {
+      const { data } = supabase.storage
+        .from("productos")
+        .getPublicUrl(product.producto.url_img_product);
+
+      return {
+        ...product,
+        producto: {
+          ...product.producto,
+          publicUrl: `${data.publicUrl}?v=${product.producto.actualizado || ""}`,
+        },
       };
     });
 
