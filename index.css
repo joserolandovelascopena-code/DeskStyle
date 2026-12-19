@@ -244,12 +244,17 @@
   display: flex;
   justify-content: right;
   padding-bottom: 20px;
+  background: transparent;
 }
 
 .btnFavorito i {
-  font-size: 26px;
+  font-size: 29px;
   transition: 0.3 ease-in-out;
   cursor: pointer;
+}
+
+.btnFavorito i.guardado_prod {
+  color: var(--colorSecundario);
 }
 
 .btnFavorito i:active {
@@ -658,7 +663,7 @@
 
 .VerProducto .vpProducto-informacion h2 {
   margin: 0 0 6px;
-  font-size: 18px;
+  font-size: 22px;
   line-height: 1.3;
   font-weight: 700;
   color: #171717;
@@ -774,12 +779,12 @@
 }
 
 .VerProducto .vpProducto-estadoStock {
-  font-size: 10px;
+  font-size: 13px;
   color: #444;
 }
 
 .VerProducto .vpProducto-labelCantidad {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: #555;
 }
@@ -788,14 +793,15 @@
   display: flex;
   align-items: center;
   width: fit-content;
-  height: 39px;
   border: 1px solid #dedee2;
   border-radius: 6px;
   overflow: hidden;
 }
 
 .VerProducto .vpProducto-controlCantidad button {
-  width: 37px;
+  transition: all 0.2s ease-in-out;
+  width: 50px;
+  padding: 8px 10px;
   height: 100%;
   border: none;
   background: #fff;
@@ -805,14 +811,13 @@
   place-items: center;
 }
 
-.VerProducto .vpProducto-controlCantidad input {
-  border: none;
-  padding: 5px 2px;
-  width: 40px;
-  text-align: center;
+.VerProducto .vpProducto-controlCantidad button:active {
+  background: rgb(241, 241, 241);
 }
-.VerProducto .vpProducto-controlCantidad input:focus {
-  outline: none;
+
+#vpProducto-cantidad {
+  padding: 0 10px;
+  font-size: 15px;
 }
 
 .VerProducto .vpProducto-controlCantidad span {
@@ -836,7 +841,7 @@
   gap: 7px;
   cursor: pointer;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 560;
   transition: all 0.2s ease;
 }
 
@@ -883,14 +888,14 @@
 
 .VerProducto .vpProducto-avisoStock strong {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   color: #333;
   margin-bottom: 3px;
 }
 
 .VerProducto .vpProducto-avisoStock p {
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
   color: #777;
   line-height: 1.4;
 }

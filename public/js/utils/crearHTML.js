@@ -21,7 +21,7 @@ function crearProductDestac(conten, datos) {
      </div>
             <div class="infoProducto">
               <div class="btnFavorito">
-                <i class="fa-regular fa-heart"></i>
+               <i data-id="${id}" class="fa-regular fa-heart iconoGuardar"></i>
               </div>
               <h4>${nombre}</h4>
               <div class="calificacionProduct">
@@ -89,7 +89,7 @@ function renderizarProducto(cont, producto) {
   if (!cont || !producto || !contenedor) return;
 
   const nombre = producto.nombre || "Ninguno";
-  const precio = producto.precio || 0;
+  const precio = producto.precio.toFixed(2) || 0.0;
   const imagen = producto.publicUrl || "./public/icons/Images_web/poster.jpg";
   const descripcion = producto.descripcion || "Sin descripción";
   const categoria = producto.categoria.nombre || "Sin categoría";
@@ -195,6 +195,11 @@ function renderizarProducto(cont, producto) {
                 <div class="vpProducto-caracteristica">
                   <span class="material-symbols-outlined">shopping_bag</span>
                   <p><strong>Categoría:</strong> ${categoria}</p>
+                </div>
+
+                <div class="vpProducto-caracteristica">
+                  <span class="material-symbols-outlined">apartment</span>
+                  <p><strong>Marca:</strong> ${producto.marca}</p>
                 </div>
               </div>
             </div>
@@ -360,9 +365,102 @@ function renderizarInicio() {
   `;
 }
 
+function crearContProductosGuardos(conten, datos) {
+  const contenedor = document.querySelector(conten);
+  if (!contenedor || !Array.isArray(datos)) return;
+  contenedor.innerHTML = "";
+
+  contenedor.innerHTML = `
+    <section class="listCompra_guardada">
+          <div class="header_listcg">
+            <span
+              style="font-size: 40px"
+              class="material-symbols-outlined icono_listcg"
+            >
+              bookmark
+            </span>
+            <div class="info_header_listcg">
+              <h3>Tu lista de compras</h3>
+              <p>
+                En esta sección encontrarás los productos que guardastes para
+                ver o comprar más tarde.
+              </p>
+            </div>
+          </div>
+          <h4 style="margin: 10px 0">Productos guardados</h4>
+          <div class="guardos_listcg">
+          </div>
+     </section>`;
+
+  renderizarProductosGuardados(".guardos_listcg", datos);
+}
+
+function renderizarProductosGuardados(conten, datos) {
+  const contenedor = document.querySelector(conten);
+  if (!contenedor || !Array.isArray(datos)) return;
+
+  const fragmento = document.createDocumentFragment();
+
+  datos.forEach((p) => {
+    const producto = document.createElement("article");
+    producto.className = `producto_guarado`;
+
+    const nombre = p.producto.nombre || "Sin nombre";
+    const imagen =
+      p.producto.publicUrl || "./public/icons/Images_web/poster.jpg";
+    const id = p.id_guardado || 0;
+    const id_producto = p.id_producto || 0;
+    const descripcion = p.producto.descripcion || "Sin descripción";
+    const fecha = p.registrado || "Sin fecha";
+
+    producto.innerHTML = `
+              <img
+                src="${imagen}"
+                alt="Producto guardado"
+              />
+              <div>
+                <div class="btnGuardarProd">
+                  <p>${fecha}</p>
+                  <i class="fa-solid fa-heart guardActivo"></i>
+                </div>
+                <h4 style="margin-bottom: 4px">${nombre}</h4>
+                <p style="margin-bottom: 4px">
+                 ${descripcion}
+                </p>
+                <div class="calificacionProduct_guardado">
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <p>(49)</p>
+                </div>
+                <div class="btnsAccionesGd">
+                  <button  class="btnElimGuardado" data-id="${id}">
+                    <span class="material-symbols-outlined"> delete </span>
+                    Eliminar
+                  </button>
+                  <button class="agregarCarritoGuardado" data-id="${id_producto}">
+                    <span class="material-symbols-outlined">
+                      shopping_cart
+                    </span>
+                    Agregar al carrito
+                  </button>
+                </div>
+              </div>
+           
+    `;
+
+    fragmento.appendChild(producto);
+  });
+
+  contenedor.appendChild(fragmento);
+}
+
 export {
   crearProductDestac,
   crearCategsEnlaces,
   renderizarProducto,
   renderizarInicio,
+  crearContProductosGuardos,
 };

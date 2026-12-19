@@ -3,11 +3,11 @@ import { mostrarToast } from "../../admin/js/utils/toast.js";
 import { renderizarProducto, renderizarInicio } from "./utils/crearHTML.js";
 import { loader_tienda, volverAlInicio } from "./utils/utils.js";
 import { supabase } from "../../db/supabase.js";
+import { logoutUsuario } from "../../db/auth.js";
 
 let id_producto = null;
-let id_categoria = null;
-let enInventarioProducto = null;
 let precioCarrito = null;
+let datosUsuario = null;
 
 let productosEmemoria = [];
 const loaderTienda = new loader_tienda(".loaderGoogle");
@@ -31,20 +31,28 @@ btnVolver_vp.addEventListener("click", () => {
 
 contenidoCentral.addEventListener("click", (event) => {
   const btnAgregarCarrito = event.target.closest(".btnCarrito");
+  const btnGuardarProducto = event.target.closest(".iconoGuardar");
 
-  if (!btnAgregarCarrito) return;
+  if (btnAgregarCarrito) {
+    loaderTienda.mostrarLoader();
+    loaderPantalla.mostrarLoader();
+    const idProducto = btnAgregarCarrito.dataset.id;
 
-  loaderTienda.mostrarLoader();
-  loaderPantalla.mostrarLoader();
+    abrirProducto(idProducto);
+    btnVolver_vp.classList.add("mostrar");
+    document.getElementById("btn_categorias")?.classList.add("ocultar");
+    return;
+  }
 
-  const idProducto = btnAgregarCarrito.dataset.id;
+  if (btnGuardarProducto) {
+    const idProducto = btnGuardarProducto.dataset.id;
 
-  id_producto = idProducto;
+    const guardado = btnGuardarProducto.classList.toggle("fa-solid");
+    btnGuardarProducto.classList.toggle("fa-regular", !guardado);
+    btnGuardarProducto.classList.toggle("guardado_prod", guardado);
 
-  abrirProducto(id_producto);
-
-  btnVolver_vp.classList.add("mostrar");
-  document.getElementById("btn_categorias")?.classList.add("ocultar");
+    registrarGuardosProductos(idProducto, btnGuardarProducto);
+  }
 });
 
 export function abrirProducto(id_producto) {
@@ -63,15 +71,12 @@ export function abrirProducto(id_producto) {
     (p) => p.id_producto === parseInt(id_producto),
   );
 
-  // Validar antes de acceder a sus propiedades
   if (!productoSeleccionado) {
-    mostrarToast("Error:", "No se encontró el producto solicitado.", "error");
     return;
   }
 
   console.log("Producto seleccionado:", productoSeleccionado);
 
-  // Construir el nuevo HTML
   renderizarProducto(".contenidoCentral", productoSeleccionado);
 
   // Crear una nueva instancia para el producto seleccionado
@@ -132,11 +137,7 @@ class CalcularPrecioCarrito {
 
   agregarProductos() {
     if (this.cantProduct >= this.inventario) {
-      mostrarToast(
-        "Inventario:",
-        "No hay más unidades disponibles.",
-        "warning",
-      );
+      mostrarToast("Inventario:", "No hay más unidades disponibles.", "aviso");
       return;
     }
 
@@ -161,6 +162,60 @@ class CalcularPrecioCarrito {
     this.btnMenos.disabled = this.cantProduct <= 1;
   }
 }
+
+async function registrarGuardosProductos(id_producto, icono) {
+  if (!id_producto) {
+    mostrarToast(
+      "Error:",
+      "No se proporcionó un ID de producto válido.",
+      "error",
+    );
+    return;
+  }
+
+  if (!datosUsuario?.id_perfil) {
+    mostrarToast("Sesión:", "Inicia sesión para guardar productos.", "aviso");
+    return;
+  }
+
+  const productoSeleccionado = productosEmemoria.find(
+    (p) => p.id_producto === Number(id_producto),
+  );
+
+  if (!productoSeleccionado) {
+    mostrarToast("Error:", "Ocurrió un problema al guardar", "error");
+    return;
+  }
+
+  const ok = await store.guardarElProducto(
+    productoSeleccionado.id_producto,
+    datosUsuario.id_perfil,
+  );
+
+  if (!ok && icono) {
+    // Revertir ícono si falló el guardado en BD
+    icono.classList.remove("fa-solid", "guardado_prod");
+    icono.classList.add("fa-regular");
+  }
+}
+
+document
+  .getElementById("btnAbrirGuardadosProduct")
+  .addEventListener("click", async () => {
+    loaderTienda.mostrarLoader();
+    loaderPantalla.mostrarLoader();
+
+    btnVolver_vp.classList.add("mostrar");
+    document.getElementById("btn_categorias")?.classList.add("ocultar");
+
+    const ok = await store.obtenerListProductosGuarados();
+
+    if (ok || !ok) {
+      loaderTienda.ocultarLoader();
+      loaderPantalla.ocultarLoader();
+      cerrarVentaCT();
+    }
+  });
 
 const venCuenta = document.querySelector(".ventanaCuenta_Menu");
 const nombreUsuario = document.querySelectorAll(".nombre_usuario");
@@ -214,6 +269,9 @@ function enMemoriaDatosUsuario(datos) {
     document.getElementById("btnRegistrarme").style.display = "none";
   }
 
+  datosUsuario = datos;
+  console.log(datosUsuario);
+
   abrirVentaCuenta.style.display = "flex";
   document.getElementById("btnRegistrarme").style.display = "none";
 
@@ -230,17 +288,25 @@ function enMemoriaDatosUsuario(datos) {
 
 venCuenta.addEventListener("click", (event) => {
   if (event.target === venCuenta) {
-    venCuenta.classList.remove("mostrar");
+    cerrarVentaCT();
   }
 });
 
 abrirVentaCuenta.addEventListener("click", () => {
-  venCuenta.classList.add("mostrar");
+  abrirVentaCT();
 });
 
 cerrarVentanaCuenta.addEventListener("click", () => {
-  venCuenta.classList.remove("mostrar");
+  cerrarVentaCT();
 });
+
+function abrirVentaCT() {
+  venCuenta.classList.add("mostrar");
+}
+
+function cerrarVentaCT() {
+  venCuenta.classList.remove("mostrar");
+}
 
 const headerFlotante = document.querySelector(".menu_flotante");
 let timer;
@@ -254,6 +320,23 @@ window.addEventListener("scroll", () => {
     }
   });
 });
+
+const modalCerrarSesion = document.querySelector(".modalCerrarSesion");
+document
+  .getElementById("btnAbrirSerrarSesion")
+  .addEventListener("click", () => {
+    modalCerrarSesion.classList.add("mostrar");
+  });
+
+document.getElementById("cacelarCierreSesion").addEventListener("click", () => {
+  modalCerrarSesion.classList.remove("mostrar");
+});
+
+document
+  .getElementById("btnCerrarSesion")
+  .addEventListener("click", async () => {
+    await logoutUsuario();
+  });
 
 enMemoriaDatosUsuario();
 
