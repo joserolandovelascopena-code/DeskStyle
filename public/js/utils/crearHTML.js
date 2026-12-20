@@ -1,9 +1,30 @@
+import { estadoVacio } from "./utils.js";
+
 function crearProductDestac(conten, datos) {
   const contenedor = document.querySelector(conten);
 
   if (!contenedor || !Array.isArray(datos)) return;
 
   contenedor.innerHTML = "";
+
+  if (datos.length === 0) {
+    const estadoVacioResultado = new estadoVacio(conten);
+
+    estadoVacioResultado.crearElementosHtml(
+      "No hay productos disponibles",
+      "En este momento no tenemos productos para mostrar. Intenta nuevamente más tarde.",
+      "Volver a cargar",
+      "recargar",
+      2,
+      () => {
+        // Aquí ejecutas la acción que necesites.
+      },
+    );
+
+    return;
+  }
+
+  // EXISTEN PRODUCTOS
   const fragmento = document.createDocumentFragment();
 
   datos.forEach((p) => {
@@ -16,35 +37,39 @@ function crearProductDestac(conten, datos) {
     const id = p.id_producto || 0;
 
     producto.innerHTML = `
-     <div class="img_product">
-        <img src="${imagen}" alt="Producto" />
-     </div>
-            <div class="infoProducto">
-              <div class="btnFavorito">
-               <i data-id="${id}" class="fa-regular fa-heart iconoGuardar"></i>
-              </div>
-              <h4>${nombre}</h4>
-              <div class="calificacionProduct">
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <p>(49)</p>
-              </div>
+      <div class="img_product">
+        <img src="${imagen}" alt="${nombre}" />
+      </div>
 
-              <div class="precio">
-                <span class="precio">$${precio.toFixed(2)}</span>
-              </div>
+      <div class="infoProducto">
+        <div class="btnFavorito">
+          <i data-id="${id}" class="fa-regular fa-heart iconoGuardar"></i>
+        </div>
 
-              <div class="btnAgregarCarrito">
-                <button class="btnCarrito" data-id="${id}">
-                  <span class="material-symbols-outlined">
-                    add_shopping_cart
-                  </span>
-                </button>
-              </div>
-            </div>`;
+        <h4>${nombre}</h4>
+
+        <div class="calificacionProduct">
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <p>(49)</p>
+        </div>
+
+        <div class="precio">
+          <span class="precio">$${precio.toFixed(2)}</span>
+        </div>
+
+        <div class="btnAgregarCarrito">
+          <button class="btnCarrito" data-id="${id}">
+            <span class="material-symbols-outlined">
+              add_shopping_cart
+            </span>
+          </button>
+        </div>
+      </div>
+    `;
 
     fragmento.appendChild(producto);
   });
@@ -397,13 +422,34 @@ function crearContProductosGuardos(conten, datos) {
 
 function renderizarProductosGuardados(conten, datos) {
   const contenedor = document.querySelector(conten);
+
   if (!contenedor || !Array.isArray(datos)) return;
 
+  contenedor.innerHTML = "";
+
+  // ESTADO VACÍO
+  if (datos.length === 0) {
+    const estado = new estadoVacio(".contenidoCentral");
+
+    estado.crearElementosHtml(
+      "No tienes productos guardados",
+      "Agrega productos a tu lista para encontrarlos fácilmente.",
+      "Ver productos",
+      "verProductos",
+      1,
+      () => {
+        // Aquí ejecutas la acción que necesites.
+      },
+    );
+    return;
+  }
+
+  // EXISTEN PRODUCTOS
   const fragmento = document.createDocumentFragment();
 
   datos.forEach((p) => {
     const producto = document.createElement("article");
-    producto.className = `producto_guarado`;
+    producto.className = "producto_guarado";
 
     const nombre = p.producto.nombre || "Sin nombre";
     const imagen =
@@ -414,41 +460,41 @@ function renderizarProductosGuardados(conten, datos) {
     const fecha = formatearFecha(p.registrado) || "Sin fecha";
 
     producto.innerHTML = `
-              <img
-                src="${imagen}"
-                alt="Producto guardado"
-              />
-              <div>
-                <div class="btnGuardarProd">
-                  <p>Guardado: ${fecha}</p>
-                  <i class="fa-solid fa-heart guardActivo"></i>
-                </div>
-                <h4  style="margin-bottom: 4px">${nombre}</h4>
-                <p class="descrip_Guardado" style="margin-bottom: 4px">
-                 ${descripcion}
-                </p>
-                <div class="calificacionProduct_guardado">
-                  <i class="fa-regular fa-star"></i>
-                  <i class="fa-regular fa-star"></i>
-                  <i class="fa-regular fa-star"></i>
-                  <i class="fa-regular fa-star"></i>
-                  <i class="fa-regular fa-star"></i>
-                  <p>(49)</p>
-                </div>
-                <div class="btnsAccionesGd">
-                  <button  class="btnElimGuardado" data-id="${id}">
-                    <span class="material-symbols-outlined"> delete </span>
-                    Eliminar
-                  </button>
-                  <button class="agregarCarritoGuardado" data-id="${id_producto}">
-                    <span class="material-symbols-outlined">
-                      shopping_cart
-                    </span>
-                    Agregar al carrito
-                  </button>
-                </div>
-              </div>
-           
+      <img src="${imagen}" alt="${nombre}" />
+
+      <div>
+        <div class="btnGuardarProd">
+          <p>Guardado: ${fecha}</p>
+          <i class="fa-solid fa-heart guardActivo"></i>
+        </div>
+
+        <h4 style="margin-bottom: 4px">${nombre}</h4>
+
+        <p class="descrip_Guardado" style="margin-bottom: 4px">
+          ${descripcion}
+        </p>
+
+        <div class="calificacionProduct_guardado">
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <p>(49)</p>
+        </div>
+
+        <div class="btnsAccionesGd">
+          <button class="btnElimGuardado" data-id="${id}">
+            <span class="material-symbols-outlined">delete</span>
+            Eliminar
+          </button>
+
+          <button class="agregarCarritoGuardado" data-id="${id_producto}">
+            <span class="material-symbols-outlined">shopping_cart</span>
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
     `;
 
     fragmento.appendChild(producto);

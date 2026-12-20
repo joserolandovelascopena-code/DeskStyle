@@ -224,6 +224,23 @@ const request_store = {
 
     return listaProductos;
   },
+
+  async eliminarDeGuardados(id) {
+    if (!id) return false;
+
+    const { data, error } = await supabase
+      .from("guardado_producto")
+      .delete()
+      .eq("id_guardado", id)
+      .select();
+
+    if (error) {
+      console.error("Error al eliminar:", error);
+      throw new Error(error.message);
+    }
+
+    return data?.[0] || null;
+  },
 };
 
 export { request_store };

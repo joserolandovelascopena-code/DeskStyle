@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --colorSucces: #28a745;
   --colorError: #dc3545;
   --colorWarning: #ffc107;
@@ -155,7 +155,7 @@
   }
 }
 
-/*Interfaz catgorías*/
+/*Interfaz catgorÃ­as*/
 
 .interfaz_categorias {
   width: 100%;
@@ -573,7 +573,7 @@
   overflow: hidden;
 }
 
-.headerSección {
+.headerSecciÃ³n {
   padding: 0 15px;
   display: grid;
   grid-template-columns: repeat(2, auto);
@@ -1038,7 +1038,7 @@
   cursor: pointer;
 }
 @media (max-width: 760px) {
-  .headerSecciÃ³n {
+  .headerSecciÃƒÂ³n {
     grid-template-columns: 1fr;
   }
   .acciones_manipulacionList {
@@ -1124,4 +1124,682 @@
 .estadoProduct.borrador {
   color: #f3b808;
   background: #ffefc2;
+}
+
+/* =========================================================
+   DESKSTYLE — RESPONSIVE: CATEGORÍAS, PEDIDOS,
+   PRODUCTOS, CLIENTES Y NOTIFICACIONES
+   ========================================================= */
+
+/* AJUSTES GENERALES */
+
+.interfaz_categorias,
+.interfaz_pedidos,
+.interfaz_productView,
+.interfaz_clientes {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd2dc transparent;
+}
+
+.interfaz_categorias,
+.interfaz_pedidos,
+.interfaz_productView,
+.interfaz_clientes {
+  max-height: calc(100dvh - 65px);
+}
+
+.cont_cajas_categ,
+.content_productos {
+  min-width: 0;
+}
+
+.clumna_izqui_cat,
+.clumna_derech_cat,
+.pedidos_users,
+.conedor_tabla_products,
+.contenedor_clientes {
+  min-width: 0;
+}
+
+/* =========================================================
+   CATEGORÍAS
+   ========================================================= */
+
+.cont_cajas_categ {
+  grid-template-columns: minmax(260px, 38%) minmax(0, 1fr);
+  align-items: start;
+}
+
+.clumna_izqui_cat,
+.clumna_derech_cat {
+  min-width: 0;
+  max-height: 75vh;
+}
+
+.clumna_derech_cat {
+  overflow-x: auto;
+}
+
+.tabla_exitent_categ {
+  width: 100%;
+  min-width: 480px;
+}
+
+.nombre_categ {
+  min-width: 150px;
+}
+
+.nombre_categ img {
+  flex-shrink: 0;
+}
+
+.cont_subirIMg_Categ,
+.caja_subirIMg_Categ,
+.privisualizarImgCatgoria {
+  min-width: 0;
+}
+
+.privisualizarImgCatgoria img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.btnSeledImg_categ,
+.btnSeledImg_categ p {
+  max-width: 100%;
+  text-align: center;
+}
+
+/* =========================================================
+   PEDIDOS
+   ========================================================= */
+
+.cards_resumen_pedidos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.resumen_pedidos {
+  min-width: 0;
+  gap: 12px;
+}
+
+.pedidos_users {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.tabla_pedidos {
+  width: 100%;
+  min-width: 680px;
+}
+
+.btns_acciones_pedidos {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.btn_moder_pagina_pedidos {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.estadoPedido {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   LISTA DE PRODUCTOS
+   ========================================================= */
+
+.conedor_tabla_products {
+  width: 100%;
+  overflow: hidden;
+}
+
+.headerSecciÃ³n {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-width: 0;
+}
+
+.acciones_manipulacionList {
+  min-width: 0;
+}
+
+.inputProductosBuscar {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.filtros-lista-productos {
+  min-width: 0;
+}
+
+.tabla_listProduct {
+  width: 100%;
+  min-width: 780px;
+}
+
+.infoProduct_list {
+  min-width: 160px;
+  align-items: center;
+}
+
+.infoProduct_list > div:last-child {
+  min-width: 0;
+}
+
+.infoProduct_list p {
+  overflow-wrap: anywhere;
+}
+
+.img_product_list {
+  flex-shrink: 0;
+}
+
+.estadoProduct {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.btn_mover_pagina_productos {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* =========================================================
+   CLIENTES
+   ========================================================= */
+
+.contenedor_clientes {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tabla_clientes_scroll {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+}
+
+.tabla_clientes {
+  min-width: 720px;
+}
+
+.encabezado_clientes {
+  flex-wrap: wrap;
+}
+
+.herramientas_clientes {
+  min-width: 0;
+}
+
+.buscar_clientes {
+  min-width: 0;
+  flex: 1 1 250px;
+}
+
+.resumen_clientes {
+  flex-shrink: 0;
+}
+
+.controles_pagina_clientes {
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   NOTIFICACIONES TOAST
+   ========================================================= */
+
+#toast_contenedor {
+  width: min(500px, calc(100vw - 40px));
+  max-width: calc(100vw - 40px);
+  right: 20px;
+  bottom: 20px;
+}
+
+.toast {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.infoToast {
+  min-width: 0;
+}
+
+.text_toast {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   LAPTOPS — HASTA 1199px
+   ========================================================= */
+
+@media (max-width: 1199px) {
+  /* Categorías */
+
+  .cont_cajas_categ {
+    grid-template-columns: minmax(240px, 35%) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .clumna_izqui_cat,
+  .clumna_derech_cat {
+    padding: 15px;
+  }
+
+  /* Pedidos */
+
+  .cards_resumen_pedidos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Productos */
+
+  .headerSecciÃ³n {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .acciones_manipulacionList {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .inputProductosBuscar {
+    width: 100%;
+  }
+
+  /* Clientes */
+
+  .contenedor_clientes {
+    padding: 18px;
+  }
+}
+
+/* =========================================================
+   TABLETS — HASTA 767px
+   ========================================================= */
+
+@media (max-width: 767px) {
+  /* CATEGORÍAS */
+
+  .interfaz_categorias,
+  .interfaz_pedidos,
+  .interfaz_productView,
+  .interfaz_clientes {
+    padding: 12px;
+    max-height: calc(100dvh - 60px);
+  }
+
+  .cont_cajas_categ {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .clumna_izqui_cat,
+  .clumna_derech_cat {
+    max-height: none;
+    overflow: visible;
+    padding: 15px;
+  }
+
+  .forms_categ {
+    margin-top: 15px;
+  }
+
+  .forms_categ input {
+    padding: 13px 10px;
+  }
+
+  .forms_categ textarea {
+    min-height: 100px;
+  }
+
+  .privisualizarImgCatgoria {
+    margin-bottom: 15px;
+  }
+
+  .tabla_exitent_categ {
+    min-width: 480px;
+  }
+
+  /* PEDIDOS */
+
+  .cards_resumen_pedidos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .resumen_pedidos {
+    margin-top: 12px;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .icono_card_pedidos,
+  .icono_card_cancelados {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .pedidos_users {
+    min-height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .tabla_pedidos {
+    min-width: 650px;
+  }
+
+  .btns_acciones_pedidos {
+    gap: 7px;
+  }
+
+  /* LISTA DE PRODUCTOS */
+
+  .conedor_tabla_products {
+    min-height: auto;
+    padding-top: 12px;
+  }
+
+  .headerSecciÃ³n {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 12px;
+    gap: 12px;
+  }
+
+  .acciones_manipulacionList {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .inputProductosBuscar {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .acciones_manipulacionList button {
+    justify-content: center;
+    padding: 9px;
+  }
+
+  .filtros-lista-productos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .filtros-lista-productos select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tabla_listProduct {
+    min-width: 760px;
+  }
+
+  .btn_mover_pagina_productos {
+    gap: 7px;
+  }
+
+  /* CLIENTES */
+
+  .contenedor_clientes {
+    padding: 15px;
+    min-height: auto;
+  }
+
+  .encabezado_clientes {
+    gap: 12px;
+  }
+
+  .resumen_clientes {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .herramientas_clientes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .buscar_clientes {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .filtro_rol_clientes,
+  .tamano_lista_clientes {
+    min-width: 0;
+  }
+
+  .filtro_rol_clientes select,
+  .tamano_lista_clientes select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tabla_clientes {
+    min-width: 700px;
+  }
+
+  /* TOAST */
+
+  #toast_contenedor {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+    max-width: 420px;
+  }
+}
+
+/* =========================================================
+   MÓVILES — HASTA 480px
+   ========================================================= */
+
+@media (max-width: 480px) {
+  /* CATEGORÍAS */
+
+  .cont_cajas_categ {
+    margin-top: 12px;
+  }
+
+  .clumna_izqui_cat,
+  .clumna_derech_cat {
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .agregarCateg {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .forms_categ label {
+    font-size: 13px;
+  }
+
+  .btnSeledImg_categ span {
+    font-size: 30px;
+  }
+
+  .btnSeledImg_categ p {
+    font-size: 12px;
+  }
+
+  .privisualizarImgCatgoria {
+    padding: 18px 10px;
+  }
+
+  /* PEDIDOS */
+
+  .cards_resumen_pedidos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resumen_pedidos {
+    min-height: 75px;
+  }
+
+  .tabla_pedidos {
+    min-width: 620px;
+  }
+
+  .btns_acciones_pedidos button,
+  .btn_moder_pagina_pedidos button {
+    padding: 8px;
+  }
+
+  /* PRODUCTOS */
+
+  .acciones_manipulacionList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .acciones_manipulacionList button {
+    width: 100%;
+  }
+
+  .filtros-lista-productos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filtros-lista-productos select {
+    padding: 11px;
+  }
+
+  .tabla_listProduct {
+    min-width: 740px;
+  }
+
+  .btn_mover_pagina_productos {
+    justify-content: center;
+  }
+
+  /* CLIENTES */
+
+  .contenedor_clientes {
+    padding: 12px;
+  }
+
+  .encabezado_clientes h3 {
+    font-size: 18px;
+  }
+
+  .encabezado_clientes p {
+    font-size: 12px;
+  }
+
+  .herramientas_clientes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .buscar_clientes {
+    grid-column: auto;
+  }
+
+  .tabla_clientes {
+    min-width: 680px;
+  }
+
+  .controles_pagina_clientes {
+    justify-content: center;
+  }
+
+  /* TOAST */
+
+  #toast_contenedor {
+    right: 10px;
+    bottom: 10px;
+    width: calc(100vw - 20px);
+  }
+
+  .toast {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .icono_Toast span {
+    font-size: 24px;
+  }
+
+  .text_toast h5 {
+    font-size: 13px;
+  }
+
+  .text_toast p {
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   MÓVILES PEQUEÑOS — HASTA 360px
+   ========================================================= */
+
+@media (max-width: 360px) {
+  .interfaz_categorias,
+  .interfaz_pedidos,
+  .interfaz_productView,
+  .interfaz_clientes {
+    padding: 9px;
+  }
+
+  .clumna_izqui_cat,
+  .clumna_derech_cat {
+    padding: 10px;
+  }
+
+  .resumen_pedidos {
+    padding: 10px;
+  }
+
+  .contenedor_clientes {
+    padding: 10px;
+  }
+
+  .encabezado_clientes h3 {
+    font-size: 16px;
+  }
+
+  .boton_pagina_cliente {
+    min-width: 30px;
+    height: 32px;
+  }
+
+  .toast {
+    padding: 9px;
+  }
+}
+
+/* =========================================================
+   ACCESIBILIDAD — MOVIMIENTO REDUCIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast.saliendo,
+  .estado_vacio_clientes > span.cargando {
+    animation: none;
+  }
+
+  .interfaz_categorias,
+  .interfaz_pedidos,
+  .interfaz_productView,
+  .interfaz_clientes {
+    scroll-behavior: auto;
+  }
 }

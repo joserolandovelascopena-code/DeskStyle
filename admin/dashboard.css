@@ -975,6 +975,12 @@ section option:hover {
 
 /*Seleccionar img*/
 
+.SelectPrevi_images {
+  display: grid;
+  grid-template-columns: 40% auto;
+  gap: 10px;
+}
+
 .previsualizarIMG {
   padding: 28px 8px 15px 8px;
   position: relative;
@@ -1045,4 +1051,528 @@ section option:hover {
 }
 .btnIMGProduct span {
   font-size: 28px;
+}
+
+/* =====================================================
+   DESKSTYLE — SISTEMA RESPONSIVO DEL DASHBOARD
+   ===================================================== */
+
+/* Ajustes generales */
+
+.dashboard {
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  height: 100dvh;
+  grid-template-columns: 250px minmax(0, 1fr);
+}
+
+.dinamico_panatallas {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.content,
+.interfaz_productos,
+.interfaz_categorias,
+.interfaz_pedidos,
+.interfaz_productView,
+.interfaz_clientes,
+.interfaz_perfil {
+  min-width: 0;
+  max-width: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd2dc transparent;
+}
+
+.targetas_resumen,
+.contenedores_vista_previa,
+.contenedor_acci_rapidas {
+  min-width: 0;
+}
+
+.targeta,
+.vista_previa,
+.caja_accion {
+  min-width: 0;
+}
+
+/* =====================================================
+   LAPTOPS — 1200px a 1399px
+   ===================================================== */
+
+@media (max-width: 1399px) {
+  .sidebar {
+    width: 230px;
+  }
+
+  .sidebar.active {
+    width: 76px;
+  }
+
+  .dashboard {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+
+  .targetas_resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .content_productos {
+    grid-template-columns: minmax(0, 1fr) 35%;
+  }
+
+  .columna_izquier,
+  .columna_derecha {
+    max-height: 73vh;
+  }
+
+  .agregarProduct {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================================
+   TABLETS GRANDES Y LAPTOPS PEQUEÑAS
+   768px a 1199px
+   ===================================================== */
+
+@media (max-width: 1199px) {
+  .dashboard {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    width: 76px;
+  }
+
+  .sidebar .opcion-text,
+  .sidebar .opcionSidebar p,
+  .sidebar .sidebar-footer p {
+    display: none;
+  }
+
+  .sidebar .opciones_sidebar {
+    padding: 0 10px;
+  }
+
+  .sidebar .opcionSidebar,
+  .sidebar .logout_button {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar .sidebar_logo {
+    justify-content: center;
+    padding: 18px 0;
+  }
+
+  .sidebar .sidebar_logo div {
+    justify-content: center;
+  }
+
+  .layout_toggle {
+    display: none;
+  }
+
+  .targetas_resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contenedores_vista_previa,
+  .contenedor_acci_rapidas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .content_productos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .columna_izquier,
+  .columna_derecha {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .columna_derecha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .seccion_derecha:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .interfaz_productos,
+  .interfaz_clientes {
+    padding: 15px;
+  }
+}
+
+/* =====================================================
+   TABLETS — 481px a 767px
+   ===================================================== */
+
+@media (max-width: 767px) {
+  body {
+    overflow: hidden;
+  }
+
+  .dashboard {
+    grid-template-columns: 64px minmax(0, 1fr);
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+
+  .sidebar {
+    width: 64px;
+    height: 100dvh;
+  }
+
+  .sidebar .sidebar_logo {
+    padding: 15px 0;
+  }
+
+  .sidebar .opciones_sidebar {
+    padding: 0 7px;
+    gap: 8px;
+  }
+
+  .sidebar .opcionSidebar {
+    height: 46px;
+  }
+
+  .sidebar .sidebar-footer {
+    padding: 10px 7px;
+  }
+
+  .dinamico_panatallas {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .topbar {
+    padding: 12px;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .topbar-content h4 {
+    font-size: 16px;
+  }
+
+  .topbar-content p {
+    font-size: 12px;
+  }
+
+  .topbar-right {
+    gap: 8px;
+  }
+
+  .notificaciones {
+    padding: 5px 12px;
+  }
+
+  .cuenta {
+    gap: 7px;
+  }
+
+  .info_usuario {
+    display: none;
+  }
+
+  .circle_cuenta {
+    width: 36px;
+    height: 36px;
+  }
+
+  .content,
+  .interfaz_productos,
+  .interfaz_categorias,
+  .interfaz_pedidos,
+  .interfaz_productView,
+  .interfaz_clientes,
+  .interfaz_perfil {
+    max-height: calc(100dvh - 65px);
+    overflow-y: auto;
+  }
+
+  .targetas_resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .targeta {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .targeta-icono {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .targeta-icono span {
+    font-size: 21px;
+  }
+
+  .pTotal {
+    font-size: 19px;
+  }
+
+  .targeta-info p {
+    font-size: 12px;
+  }
+
+  .contenedores_vista_previa,
+  .contenedor_acci_rapidas {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 12px;
+    gap: 12px;
+  }
+
+  #SelectPrevi_images {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .vista_previa,
+  .caja_accion {
+    padding: 13px;
+  }
+
+  .content_productos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .columna_izquier {
+    padding: 15px;
+  }
+
+  .agregarProduct {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .columna_derecha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .seccion_derecha:first-child {
+    grid-column: auto;
+  }
+
+  .topBarra_product,
+  .topBarra_categorias,
+  .topBarra_pedidos {
+    gap: 12px;
+    align-items: start;
+  }
+
+  .interfaz_productos,
+  .interfaz_clientes {
+    padding: 12px;
+  }
+
+  .btnIMGProduct {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* =====================================================
+   MÓVILES — HASTA 480px
+   ===================================================== */
+
+@media (max-width: 480px) {
+  .dashboard {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    width: 58px;
+  }
+
+  .sidebar .opciones_sidebar {
+    padding: 0 5px;
+  }
+
+  .sidebar .opcionSidebar {
+    height: 44px;
+  }
+
+  .sidebar .opcionSidebar .material-symbols-outlined {
+    font-size: 22px;
+  }
+
+  .topbar {
+    padding: 10px;
+  }
+
+  .topbar-content h4 {
+    font-size: 14px;
+  }
+
+  .topbar-content p {
+    font-size: 11px;
+  }
+
+  .notificaciones {
+    padding: 5px 9px;
+  }
+
+  .targetas_resumen {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+  }
+
+  .targeta {
+    min-height: 80px;
+  }
+
+  .contenedores_vista_previa,
+  .contenedor_acci_rapidas {
+    padding: 8px 10px;
+  }
+
+  .encabezado_caja {
+    gap: 8px;
+    align-items: center;
+  }
+
+  .encabezado_caja h4 {
+    font-size: 14px;
+  }
+
+  .encabezado_caja button {
+    font-size: 12px;
+  }
+
+  .fila_listProduc {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .info_produc_stock {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .info_produc_stock img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+  }
+
+  .text_info_product {
+    min-width: 0;
+  }
+
+  .text_info_product p {
+    font-size: 12px;
+  }
+
+  .topBarra_product,
+  .topBarra_categorias,
+  .topBarra_pedidos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topBarra_product button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .agregarProduct {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .descripcion_Product {
+    grid-column: auto;
+  }
+
+  .columna_izquier {
+    padding: 12px;
+  }
+
+  .seccion_derecha {
+    padding: 13px;
+  }
+
+  .dimencionesProduct {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .btnsGuadarCancelar {
+    gap: 8px;
+  }
+
+  .btnCancelar,
+  .btnGuardar {
+    font-size: 13px;
+    padding: 11px 5px;
+  }
+
+  .btnIMGProduct {
+    font-size: 13px;
+    padding: 11px;
+  }
+
+  .previsualizarIMG {
+    min-height: 150px;
+  }
+}
+
+/* =====================================================
+   MÓVILES MUY PEQUEÑOS — HASTA 360px
+   ===================================================== */
+
+@media (max-width: 360px) {
+  .dashboard {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    width: 52px;
+  }
+
+  .sidebar .opcionSidebar .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .topbar {
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .topbar-content h4 {
+    font-size: 13px;
+  }
+
+  .notificaciones {
+    padding: 4px 6px;
+  }
+
+  .circle_cuenta {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dimencionesProduct {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

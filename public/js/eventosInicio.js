@@ -1,7 +1,7 @@
 import { store } from "./index.js";
 import { mostrarToast } from "../../admin/js/utils/toast.js";
 import { renderizarProducto, renderizarInicio } from "./utils/crearHTML.js";
-import { loader_tienda, volverAlInicio } from "./utils/utils.js";
+import { loader_tienda, volverAlInicio, estadoVacio } from "./utils/utils.js";
 import { supabase } from "../../db/supabase.js";
 import { logoutUsuario } from "../../db/auth.js";
 
@@ -33,6 +33,8 @@ contenidoCentral.addEventListener("click", (event) => {
   const btnAgregarCarrito = event.target.closest(".btnCarrito");
   const btnGuardarProducto = event.target.closest(".iconoGuardar");
 
+  const btnEliminarGuardado = event.target.closest(".btnElimGuardado");
+
   if (btnAgregarCarrito) {
     loaderTienda.mostrarLoader();
     loaderPantalla.mostrarLoader();
@@ -52,6 +54,20 @@ contenidoCentral.addEventListener("click", (event) => {
     btnGuardarProducto.classList.toggle("guardado_prod", guardado);
 
     registrarGuardosProductos(idProducto, btnGuardarProducto);
+  }
+
+  if (btnEliminarGuardado) {
+    const idGuardado = btnEliminarGuardado.dataset.id;
+
+    const tarjeta = btnEliminarGuardado.closest(".producto_guarado");
+
+    store.elimGuardado(idGuardado).then((eliminado) => {
+      if (eliminado && tarjeta) {
+        tarjeta.remove();
+      }
+    });
+
+    return;
   }
 });
 

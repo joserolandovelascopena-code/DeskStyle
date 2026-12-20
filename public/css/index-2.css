@@ -137,7 +137,104 @@
   color: var(--colorBlanco);
 }
 
-@media (max-width: 600px) {
+/*  MONITORES EXTRA GRANDES — 1400px+*/
+
+@media (min-width: 1400px) {
+  .listCompra_guardada {
+    padding: 30px 40px;
+  }
+
+  .guardos_listcg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .producto_guarado {
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .producto_guarado img {
+    height: 190px;
+  }
+}
+
+/* MONITORES Y PANTALLAS GRANDES — 1000px+*/
+
+@media (min-width: 1000px) {
+  .listCompra_guardada {
+    padding: 25px 30px;
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+
+  .header_listcg {
+    padding: 20px 24px;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .header_listcg h3 {
+    font-size: 20px;
+  }
+
+  .info_header_listcg p {
+    font-size: 15px;
+  }
+
+  .guardos_listcg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .producto_guarado {
+    grid-template-columns: minmax(130px, 30%) minmax(0, 1fr);
+    gap: 15px;
+    padding: 16px;
+    transition:
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .producto_guarado:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.09);
+    transform: translateY(-2px);
+  }
+
+  .producto_guarado img {
+    height: 175px;
+    min-height: 0;
+  }
+
+  .producto_guarado h4 {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .descrip_Guardado {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .btnGuardarProd i {
+    font-size: 30px;
+  }
+
+  .btnGuardarProd p {
+    font-size: 13px;
+  }
+
+  .btnElimGuardado,
+  .agregarCarritoGuardado {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 700px) {
   .header_listcg h3 {
     font-size: 16px;
   }
@@ -173,5 +270,99 @@
   .agregarCarritoGuardado {
     padding: 4px 8px;
     font-size: 13px;
+  }
+}
+
+/* TELÉFONOS PEQUEÑOS — 400px*/
+
+@media (max-width: 400px) {
+  .listCompra_guardada {
+    padding: 12px 8px;
+  }
+
+  .header_listcg {
+    padding: 12px 10px;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .icono_listcg {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .header_listcg h3 {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .info_header_listcg p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .guardos_listcg {
+    gap: 10px;
+  }
+
+  .producto_guarado {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 9px;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .producto_guarado img {
+    height: 125px;
+    min-height: 0;
+    object-fit: contain;
+  }
+
+  .producto_guarado h4 {
+    font-size: 13px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .descrip_Guardado {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .calificacionProduct_guardado {
+    gap: 5px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btnGuardarProd {
+    padding-bottom: 10px;
+  }
+
+  .btnGuardarProd i {
+    font-size: 23px;
+  }
+
+  .btnGuardarProd p {
+    font-size: 11px;
+  }
+
+  .btnsAccionesGd {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .btnElimGuardado,
+  .agregarCarritoGuardado {
+    margin-top: 7px;
+    padding: 6px 8px;
+    font-size: 11px;
+    gap: 3px;
+    justify-content: center;
+  }
+
+  .btnElimGuardado i,
+  .agregarCarritoGuardado i {
+    font-size: 12px;
   }
 }
