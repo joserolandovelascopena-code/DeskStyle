@@ -178,6 +178,68 @@ export class loader_tienda {
   }
 }
 
+export class estadoVacio {
+  constructor(contenedor) {
+    this.contenedor = document.querySelector(contenedor);
+    this.tipo = 1;
+    this.imagenVC = "";
+    this.accionBtn = "recargar";
+    this.ejecutarAccion = null;
+  }
+
+  determinarTipo() {
+    this.imagenVC =
+      this.tipo === 2
+        ? "./public/icons/Images_web/vacio_tienda.png"
+        : "./public/icons/Images_web/vacio_listas.png";
+  }
+
+  async determinarAccion() {
+    if (typeof this.ejecutarAccion === "function") {
+      await this.ejecutarAccion();
+      return;
+    }
+
+    if (this.accionBtn === "recargar") {
+      location.reload();
+    }
+  }
+
+  crearElementosHtml(
+    titulo,
+    mensaje,
+    textoBtn,
+    accionBtn = "recargar",
+    tipo = 1,
+    ejecutarAccion = null,
+  ) {
+    if (!this.contenedor) return;
+
+    this.tipo = tipo;
+    this.accionBtn = accionBtn;
+    this.ejecutarAccion = ejecutarAccion;
+
+    this.determinarTipo();
+
+    this.contenedor.innerHTML = `
+      <div class="estado_vacio_lista">
+        <img src="${this.imagenVC}" alt="Ilustración de una lista vacía" />
+        <h3>${titulo}</h3>
+        <p>${mensaje}</p>
+        <button class="btnAccion_vacio" type="button">
+          <span class="material-symbols-outlined">add</span>
+          ${textoBtn}
+        </button>
+      </div>
+    `;
+
+    const btn = this.contenedor.querySelector(".btnAccion_vacio");
+
+    btn?.addEventListener("click", () => {
+      this.determinarAccion();
+    });
+  }
+}
 export function volverAlInicio() {
   window.scrollTo({
     top: 0,

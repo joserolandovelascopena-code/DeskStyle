@@ -7,6 +7,7 @@ import {
 import { enMemoriaDatosUsuario } from "./eventosInicio.js";
 import { obtenerProductosEnMemoria } from "./eventosInicio.js";
 import { loader_tienda } from "./utils/utils.js";
+import { mostrarToast } from "../../admin/js/utils/toast.js";
 
 const loaderTienda = new loader_tienda(".loaderGoogle");
 const loaderPantalla = new loader_tienda(".loaderLayout");
@@ -82,6 +83,33 @@ const store = {
       return true;
     } catch (error) {
       console.error("Ocurrio un problema.", error);
+      return false;
+    }
+  },
+
+  async elimGuardado(id) {
+    if (!id) return false;
+
+    try {
+      await request_store.eliminarDeGuardados(id);
+
+      mostrarToast(
+        "Producto eliminado",
+        "Se eliminó correctamente de tu lista de guardados.",
+        "exito",
+        6000,
+      );
+
+      return true;
+    } catch (error) {
+      console.error("Error al eliminar:", error);
+
+      mostrarToast(
+        "No se completó la acción",
+        error.message || "Ocurrió un error inesperado.",
+        "error",
+      );
+
       return false;
     }
   },
