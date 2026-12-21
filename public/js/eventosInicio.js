@@ -15,7 +15,6 @@ const loaderPantalla = new loader_tienda(".loaderLayout");
 
 export function obtenerProductosEnMemoria(productos) {
   productosEmemoria = productos;
-  console.log("Productos en memoria:", productosEmemoria);
 }
 
 const contenidoCentral = document.querySelector(".contenidoCentral");
@@ -31,7 +30,8 @@ btnVolver_vp.addEventListener("click", () => {
 
 contenidoCentral.addEventListener("click", (event) => {
   const btnAgregarCarrito = event.target.closest(".btnCarrito");
-  const btnGuardarProducto = event.target.closest(".iconoGuardar");
+  const btnGuardarProducto1 = event.target.closest(".vpProducto-btnFavorito");
+  const btnGuardarProducto2 = event.target.closest(".iconoGuardar");
 
   const btnEliminarGuardado = event.target.closest(".btnElimGuardado");
 
@@ -46,14 +46,14 @@ contenidoCentral.addEventListener("click", (event) => {
     return;
   }
 
-  if (btnGuardarProducto) {
-    const idProducto = btnGuardarProducto.dataset.id;
+  if (btnGuardarProducto2) {
+    const idProducto = btnGuardarProducto2.dataset.id;
 
-    const guardado = btnGuardarProducto.classList.toggle("fa-solid");
-    btnGuardarProducto.classList.toggle("fa-regular", !guardado);
-    btnGuardarProducto.classList.toggle("guardado_prod", guardado);
+    const guardado = btnGuardarProducto2.classList.toggle("fa-solid");
+    btnGuardarProducto2.classList.toggle("fa-regular", !guardado);
+    btnGuardarProducto2.classList.toggle("guardado_prod", guardado);
 
-    registrarGuardosProductos(idProducto, btnGuardarProducto);
+    registrarGuardosProductos(idProducto, btnGuardarProducto2);
   }
 
   if (btnEliminarGuardado) {
@@ -69,9 +69,39 @@ contenidoCentral.addEventListener("click", (event) => {
 
     return;
   }
+
+  if (btnGuardarProducto1) {
+    const idProducto = btnGuardarProducto1.dataset.id;
+    const productoSeleccionado = productosEmemoria.find(
+      (p) => p.id_producto === Number(idProducto),
+    );
+
+    if (productoSeleccionado) {
+      (async () => {
+        console.log(productoSeleccionado.id_producto, datosUsuario.id_perfil);
+
+        const ok = await store.guardarElProducto(
+          productoSeleccionado.id_producto,
+          datosUsuario.id_perfil,
+        );
+
+        if (ok) {
+          btnGuardarProducto1.classList.add("esGuardado");
+          btnGuardarProducto1.textContent = `
+               Producto guardado`;
+          mostrarToast(
+            "Guardado",
+            "El producto se agrego a tu lista",
+            "exito",
+            6000,
+          );
+        }
+      })();
+    }
+  }
 });
 
-export function abrirProducto(id_producto) {
+export async function abrirProducto(id_producto) {
   const productos = productosEmemoria;
 
   if (!id_producto) {
@@ -83,19 +113,28 @@ export function abrirProducto(id_producto) {
     return;
   }
 
+  const guardados = await store.determinarGuardadosMegustas();
+
   const productoSeleccionado = productos.find(
     (p) => p.id_producto === parseInt(id_producto),
   );
+
+  let claseFinal = "";
+
+  const esGuardado = guardados.find(
+    (product) => product === Number(productoSeleccionado.id_producto),
+  );
+
+  if (esGuardado) {
+    claseFinal = "esGuardado";
+  }
 
   if (!productoSeleccionado) {
     return;
   }
 
-  console.log("Producto seleccionado:", productoSeleccionado);
+  renderizarProducto(".contenidoCentral", productoSeleccionado, claseFinal);
 
-  renderizarProducto(".contenidoCentral", productoSeleccionado);
-
-  // Crear una nueva instancia para el producto seleccionado
   precioCarrito = new CalcularPrecioCarrito(
     "aumentar-cantidad",
     "disminuir-cantidad",
@@ -207,12 +246,6 @@ async function registrarGuardosProductos(id_producto, icono) {
     productoSeleccionado.id_producto,
     datosUsuario.id_perfil,
   );
-
-  if (!ok && icono) {
-    // Revertir ícono si falló el guardado en BD
-    icono.classList.remove("fa-solid", "guardado_prod");
-    icono.classList.add("fa-regular");
-  }
 }
 
 document
@@ -286,7 +319,6 @@ function enMemoriaDatosUsuario(datos) {
   }
 
   datosUsuario = datos;
-  console.log(datosUsuario);
 
   abrirVentaCuenta.style.display = "flex";
   document.getElementById("btnRegistrarme").style.display = "none";

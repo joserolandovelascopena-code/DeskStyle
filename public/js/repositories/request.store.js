@@ -37,7 +37,7 @@ const request_store = {
     return data;
   },
 
-  async productDestacados(limit = 10) {
+  async productDestacados(limit = 12) {
     const { data: productos, error: productoError } = await supabase
       .from("productos")
       .select(
@@ -208,6 +208,7 @@ const request_store = {
     if (productoError) {
       throw new Error(productoError.message);
     }
+
     const listaProductos = productos.map((product) => {
       const { data } = supabase.storage
         .from("productos")

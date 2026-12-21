@@ -565,7 +565,6 @@
 
 .conedor_tabla_products {
   min-height: 84vh;
-  padding: 15px 0 0 0;
   background: var(--colorBlanco);
   border-radius: 10px;
   box-shadow: 0 0 5px gainsboro;
@@ -573,7 +572,7 @@
   overflow: hidden;
 }
 
-.headerSecciÃ³n {
+.headerSección {
   padding: 0 15px;
   display: grid;
   grid-template-columns: repeat(2, auto);
@@ -1037,25 +1036,6 @@
   color: var(--colorBlanco);
   cursor: pointer;
 }
-@media (max-width: 760px) {
-  .headerSecciÃƒÂ³n {
-    grid-template-columns: 1fr;
-  }
-  .acciones_manipulacionList {
-    grid-template-columns: 1fr auto;
-  }
-  .inputProductosBuscar {
-    width: auto;
-  }
-  .filtros-lista-productos {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .filtros-lista-productos select {
-    width: 100%;
-    min-width: 0;
-  }
-}
 
 .infoProduct_list {
   display: flex;
@@ -1124,306 +1104,6 @@
 .estadoProduct.borrador {
   color: #f3b808;
   background: #ffefc2;
-}
-
-/* =========================================================
-   DESKSTYLE — RESPONSIVE: CATEGORÍAS, PEDIDOS,
-   PRODUCTOS, CLIENTES Y NOTIFICACIONES
-   ========================================================= */
-
-/* AJUSTES GENERALES */
-
-.interfaz_categorias,
-.interfaz_pedidos,
-.interfaz_productView,
-.interfaz_clientes {
-  min-width: 0;
-  max-width: 100%;
-  box-sizing: border-box;
-  scrollbar-width: thin;
-  scrollbar-color: #cbd2dc transparent;
-}
-
-.interfaz_categorias,
-.interfaz_pedidos,
-.interfaz_productView,
-.interfaz_clientes {
-  max-height: calc(100dvh - 65px);
-}
-
-.cont_cajas_categ,
-.content_productos {
-  min-width: 0;
-}
-
-.clumna_izqui_cat,
-.clumna_derech_cat,
-.pedidos_users,
-.conedor_tabla_products,
-.contenedor_clientes {
-  min-width: 0;
-}
-
-/* =========================================================
-   CATEGORÍAS
-   ========================================================= */
-
-.cont_cajas_categ {
-  grid-template-columns: minmax(260px, 38%) minmax(0, 1fr);
-  align-items: start;
-}
-
-.clumna_izqui_cat,
-.clumna_derech_cat {
-  min-width: 0;
-  max-height: 75vh;
-}
-
-.clumna_derech_cat {
-  overflow-x: auto;
-}
-
-.tabla_exitent_categ {
-  width: 100%;
-  min-width: 480px;
-}
-
-.nombre_categ {
-  min-width: 150px;
-}
-
-.nombre_categ img {
-  flex-shrink: 0;
-}
-
-.cont_subirIMg_Categ,
-.caja_subirIMg_Categ,
-.privisualizarImgCatgoria {
-  min-width: 0;
-}
-
-.privisualizarImgCatgoria img {
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.btnSeledImg_categ,
-.btnSeledImg_categ p {
-  max-width: 100%;
-  text-align: center;
-}
-
-/* =========================================================
-   PEDIDOS
-   ========================================================= */
-
-.cards_resumen_pedidos {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  min-width: 0;
-}
-
-.resumen_pedidos {
-  min-width: 0;
-  gap: 12px;
-}
-
-.pedidos_users {
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-.tabla_pedidos {
-  width: 100%;
-  min-width: 680px;
-}
-
-.btns_acciones_pedidos {
-  flex-wrap: nowrap;
-  gap: 8px;
-}
-
-.btn_moder_pagina_pedidos {
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.estadoPedido {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-/* =========================================================
-   LISTA DE PRODUCTOS
-   ========================================================= */
-
-.conedor_tabla_products {
-  width: 100%;
-  overflow: hidden;
-}
-
-.headerSecciÃ³n {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  min-width: 0;
-}
-
-.acciones_manipulacionList {
-  min-width: 0;
-}
-
-.inputProductosBuscar {
-  max-width: 100%;
-  min-width: 0;
-}
-
-.filtros-lista-productos {
-  min-width: 0;
-}
-
-.tabla_listProduct {
-  width: 100%;
-  min-width: 780px;
-}
-
-.infoProduct_list {
-  min-width: 160px;
-  align-items: center;
-}
-
-.infoProduct_list > div:last-child {
-  min-width: 0;
-}
-
-.infoProduct_list p {
-  overflow-wrap: anywhere;
-}
-
-.img_product_list {
-  flex-shrink: 0;
-}
-
-.estadoProduct {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.btn_mover_pagina_productos {
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-/* =========================================================
-   CLIENTES
-   ========================================================= */
-
-.contenedor_clientes {
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.tabla_clientes_scroll {
-  max-width: 100%;
-  overscroll-behavior-x: contain;
-}
-
-.tabla_clientes {
-  min-width: 720px;
-}
-
-.encabezado_clientes {
-  flex-wrap: wrap;
-}
-
-.herramientas_clientes {
-  min-width: 0;
-}
-
-.buscar_clientes {
-  min-width: 0;
-  flex: 1 1 250px;
-}
-
-.resumen_clientes {
-  flex-shrink: 0;
-}
-
-.controles_pagina_clientes {
-  flex-wrap: wrap;
-}
-
-/* =========================================================
-   NOTIFICACIONES TOAST
-   ========================================================= */
-
-#toast_contenedor {
-  width: min(500px, calc(100vw - 40px));
-  max-width: calc(100vw - 40px);
-  right: 20px;
-  bottom: 20px;
-}
-
-.toast {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
-.infoToast {
-  min-width: 0;
-}
-
-.text_toast {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-/* =========================================================
-   LAPTOPS — HASTA 1199px
-   ========================================================= */
-
-@media (max-width: 1199px) {
-  /* Categorías */
-
-  .cont_cajas_categ {
-    grid-template-columns: minmax(240px, 35%) minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .clumna_izqui_cat,
-  .clumna_derech_cat {
-    padding: 15px;
-  }
-
-  /* Pedidos */
-
-  .cards_resumen_pedidos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* Productos */
-
-  .headerSecciÃ³n {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 15px;
-  }
-
-  .acciones_manipulacionList {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .inputProductosBuscar {
-    width: 100%;
-  }
-
-  /* Clientes */
-
-  .contenedor_clientes {
-    padding: 18px;
-  }
 }
 
 /* =========================================================
@@ -1514,7 +1194,7 @@
     padding-top: 12px;
   }
 
-  .headerSecciÃ³n {
+  .headerSección {
     grid-template-columns: minmax(0, 1fr);
     padding: 0 12px;
     gap: 12px;

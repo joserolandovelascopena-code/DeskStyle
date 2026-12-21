@@ -1,6 +1,6 @@
 import { estadoVacio } from "./utils.js";
 
-function crearProductDestac(conten, datos) {
+function crearProductDestac(conten, datos, esGuardado) {
   const contenedor = document.querySelector(conten);
 
   if (!contenedor || !Array.isArray(datos)) return;
@@ -16,9 +16,7 @@ function crearProductDestac(conten, datos) {
       "Volver a cargar",
       "recargar",
       2,
-      () => {
-        // Aquí ejecutas la acción que necesites.
-      },
+      () => {},
     );
 
     return;
@@ -28,6 +26,22 @@ function crearProductDestac(conten, datos) {
   const fragmento = document.createDocumentFragment();
 
   datos.forEach((p) => {
+    const guardado = esGuardado.find(
+      (product) => product === Number(p.id_producto),
+    );
+
+    const iconoGiuardado = {
+      solido: "fa-solid fa-heart",
+      regular: "fa-regular fa-heart",
+      claseActiva: "guardado_prod",
+    };
+
+    let claseFinal = iconoGiuardado.regular;
+
+    if (guardado) {
+      claseFinal = `${iconoGiuardado.solido} ${iconoGiuardado.claseActiva}`;
+    }
+
     const producto = document.createElement("div");
     producto.className = "CardProducto";
 
@@ -43,7 +57,7 @@ function crearProductDestac(conten, datos) {
 
       <div class="infoProducto">
         <div class="btnFavorito">
-          <i data-id="${id}" class="fa-regular fa-heart iconoGuardar"></i>
+          <i data-id="${id}" class="${claseFinal} iconoGuardar"></i>
         </div>
 
         <h4>${nombre}</h4>
@@ -108,7 +122,7 @@ function crearCategsEnlaces(conten, datos) {
   contenedor.appendChild(fragmento);
 }
 
-function renderizarProducto(cont, producto) {
+function renderizarProducto(cont, producto, esGuardado) {
   const contenedor = document.querySelector(cont);
 
   if (!cont || !producto || !contenedor) return;
@@ -119,12 +133,18 @@ function renderizarProducto(cont, producto) {
   const descripcion = producto.descripcion || "Sin descripción";
   const categoria = producto.categoria.nombre || "Sin categoría";
   const stock = producto.stock || 0;
+  const id = producto.id_producto || 0;
 
   const detalle = producto.detalle?.[0] || {};
 
   const material = detalle.material || "Sin material especificado";
   const alto = detalle.alto || 0;
   const ancho = detalle.ancho || 0;
+  let guardadoTexto = "Guardar producto";
+
+  if (esGuardado.length > 0) {
+    guardadoTexto = "Producto guardado";
+  }
 
   contenedor.innerHTML = `
     <section class="VerProducto">
@@ -263,9 +283,9 @@ function renderizarProducto(cont, producto) {
                 Hacer pedido
               </button>
 
-              <button class="vpProducto-btnFavorito">
-                <span class="material-symbols-outlined">favorite_border</span>
-                Agregar a favoritos
+              <button data-id="${id}" class="vpProducto-btnFavorito ${esGuardado}">
+                <span class="material-symbols-outlined">add</span>
+               ${guardadoTexto}
               </button>
 
               <div class="vpProducto-avisoStock">
