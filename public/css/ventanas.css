@@ -1,5 +1,6 @@
 :root {
-  --fondoModal: rgba(0, 4, 34, 0.4);
+  --fondoModal: rgba(1, 5, 34, 0.705);
+
   --colorPrimario: #000418;
   --colorSecundario: #ff8900;
   --colorTerciario: #d9e1ed;
@@ -320,7 +321,7 @@
   }
 
   .correo_usuario {
-    font-size: 14px;
+    font-size: 13px;
     color: #6e6e6e;
   }
 

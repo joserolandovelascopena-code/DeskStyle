@@ -1,7 +1,7 @@
 import { store } from "./index.js";
 import { mostrarToast } from "../../admin/js/utils/toast.js";
 import { renderizarProducto, renderizarInicio } from "./utils/crearHTML.js";
-import { loader_tienda, volverAlInicio, estadoVacio } from "./utils/utils.js";
+import { loader_tienda, volverAlInicio } from "./utils/utils.js";
 import { supabase } from "../../db/supabase.js";
 import { logoutUsuario } from "../../db/auth.js";
 
@@ -47,13 +47,24 @@ contenidoCentral.addEventListener("click", (event) => {
   }
 
   if (btnGuardarProducto2) {
+    if (!datosUsuario?.id_perfil) {
+      mostrarToast(
+        "Inicia sesión",
+        "Inicia sesión para agregar productos a tus favoritos.",
+        "aviso",
+      );
+      return;
+    }
+
     const idProducto = btnGuardarProducto2.dataset.id;
 
     const guardado = btnGuardarProducto2.classList.toggle("fa-solid");
+
     btnGuardarProducto2.classList.toggle("fa-regular", !guardado);
     btnGuardarProducto2.classList.toggle("guardado_prod", guardado);
 
     registrarGuardosProductos(idProducto, btnGuardarProducto2);
+    return;
   }
 
   if (btnEliminarGuardado) {
@@ -71,15 +82,23 @@ contenidoCentral.addEventListener("click", (event) => {
   }
 
   if (btnGuardarProducto1) {
+    if (!datosUsuario?.id_perfil) {
+      mostrarToast(
+        "Inicia sesión",
+        "Necesitas una cuenta para guardar productos.",
+        "aviso",
+      );
+      return;
+    }
+
     const idProducto = btnGuardarProducto1.dataset.id;
+
     const productoSeleccionado = productosEmemoria.find(
       (p) => p.id_producto === Number(idProducto),
     );
 
     if (productoSeleccionado) {
       (async () => {
-        console.log(productoSeleccionado.id_producto, datosUsuario.id_perfil);
-
         const ok = await store.guardarElProducto(
           productoSeleccionado.id_producto,
           datosUsuario.id_perfil,
@@ -87,11 +106,11 @@ contenidoCentral.addEventListener("click", (event) => {
 
         if (ok) {
           btnGuardarProducto1.classList.add("esGuardado");
-          btnGuardarProducto1.textContent = `
-               Producto guardado`;
+          btnGuardarProducto1.textContent = "Producto guardado";
+
           mostrarToast(
             "Guardado",
-            "El producto se agrego a tu lista",
+            "El producto se agregó a tu lista.",
             "exito",
             6000,
           );
@@ -306,34 +325,48 @@ async function configurarFotoPerfil(datosUsuario) {
 }
 
 function enMemoriaDatosUsuario(datos) {
-  if (!datos) {
-    document.getElementById("btnIniciarSesion").style.display = "flex";
-    document.getElementById("btnRegistrarme").style.display = "flex";
-    abrirVentaCuenta.style.display = "none";
+  // Guardar el estado actual del usuario.
+  datosUsuario = datos || null;
+
+  const btnIniciarSesion = document.getElementById("btnIniciarSesion");
+  const btnRegistrarme = document.getElementById("btnRegistrarme");
+
+  if (!datosUsuario) {
+    if (btnIniciarSesion) btnIniciarSesion.style.display = "flex";
+    if (btnRegistrarme) btnRegistrarme.style.display = "flex";
+
+    if (abrirVentaCuenta) abrirVentaCuenta.style.display = "none";
+
+    if (avatarUsuario) {
+      avatarUsuario.src = "./public/icons/Images_web/sin_foto_perfil.jpg";
+    }
+
+    nombreUsuario.forEach((elemento) => {
+      elemento.textContent = "Invitado";
+    });
+
+    correoUsuario.forEach((elemento) => {
+      elemento.textContent = "";
+    });
 
     return;
-  } else {
-    abrirVentaCuenta.style.display = "flex";
-    document.getElementById("btnIniciarSesion").style.display = "none";
-    document.getElementById("btnRegistrarme").style.display = "none";
   }
 
-  datosUsuario = datos;
+  if (abrirVentaCuenta) abrirVentaCuenta.style.display = "flex";
 
-  abrirVentaCuenta.style.display = "flex";
-  document.getElementById("btnRegistrarme").style.display = "none";
+  if (btnIniciarSesion) btnIniciarSesion.style.display = "none";
+  if (btnRegistrarme) btnRegistrarme.style.display = "none";
 
-  configurarFotoPerfil(datos);
+  configurarFotoPerfil(datosUsuario);
 
   nombreUsuario.forEach((elemento) => {
-    elemento.textContent = datos.nombre || "Nombre no disponible";
+    elemento.textContent = datosUsuario.nombre || "Nombre no disponible";
   });
 
   correoUsuario.forEach((elemento) => {
-    elemento.textContent = datos.correo || "Correo no disponible";
+    elemento.textContent = datosUsuario.correo || "Correo no disponible";
   });
 }
-
 venCuenta.addEventListener("click", (event) => {
   if (event.target === venCuenta) {
     cerrarVentaCT();

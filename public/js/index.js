@@ -25,13 +25,14 @@ const store = {
   async cargarProduDesta() {
     try {
       const productos = await request_store.productDestacados();
+
+      if (!productos) return;
+
       const esGuardado = await this.determinarGuardadosMegustas();
 
-      if (productos && esGuardado) {
-        crearProductDestac(".productos", productos, esGuardado);
-      }
+      crearProductDestac(".productos", productos, esGuardado);
     } catch (error) {
-      console.error(error);
+      console.error("Error al cargar productos destacados:", error);
     }
   },
 
@@ -52,16 +53,17 @@ const store = {
   async cargarProductosRecomendados(categoria) {
     try {
       const productos = await request_store.productRecomen(categoria, 50);
+
+      if (!productos) return;
+
       const esGuardado = await this.determinarGuardadosMegustas();
 
-      if (productos && esGuardado) {
-        crearProductDestac(".productos", productos, esGuardado);
-      }
-
+      crearProductDestac(".productos", productos, esGuardado);
+    } catch (error) {
+      console.error("Error al cargar recomendaciones:", error);
+    } finally {
       loaderTienda.ocultarLoader();
       loaderPantalla.ocultarLoader();
-    } catch (error) {
-      console.error(error);
     }
   },
 
@@ -85,16 +87,27 @@ const store = {
   },
 
   async obtenerListProductosGuarados() {
+    if (!datosUsuario?.id_perfil) {
+      mostrarToast(
+        "Inicia sesión",
+        "Necesitas una cuenta para consultar tus productos guardados.",
+        "aviso",
+      );
+
+      return false;
+    }
+
     try {
       const lista = await request_store.obtenerProductosGuardados();
+
       crearContProductosGuardos(".contenidoCentral", lista);
+
       return true;
     } catch (error) {
-      console.error("Ocurrio un problema.", error);
+      console.error("Ocurrió un problema:", error);
       return false;
     }
   },
-
   async elimGuardado(id) {
     if (!id) return false;
 
@@ -123,17 +136,14 @@ const store = {
   },
 
   async determinarGuardadosMegustas() {
-    const lista = await request_store.obtenerProductosGuardados();
-    let productosDelUsuario = [];
+    try {
+      const lista = await request_store.obtenerProductosGuardados();
 
-    if (!lista) {
-      return false;
+      return lista.map((p) => p.id_producto);
+    } catch (error) {
+      console.error("Error al obtener favoritos:", error);
+      return [];
     }
-
-    lista.forEach((p) => {
-      productosDelUsuario.push(p.id_producto);
-    });
-    return productosDelUsuario;
   },
 
   async storeInit() {

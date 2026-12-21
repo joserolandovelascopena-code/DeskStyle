@@ -4,37 +4,38 @@ let id_usuario = null;
 
 const request_store = {
   async obtenerPerfil() {
-    const { data: session, error: sessionError } =
-      await supabase.auth.getSession();
+    // Siempre comenzar sin un usuario identificado.
+    id_usuario = null;
 
-    if (sessionError) {
-      console.error("Error al obtener la sesión:", sessionError.message);
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+      console.error("Error al obtener la sesión:", error.message);
       return null;
     }
 
-    const user = session?.session?.user;
+    const user = data?.session?.user;
 
     if (!user) {
-      console.warn("No hay una sesión activa.");
       return null;
     }
 
-    const { data, error } = await supabase
+    const { data: perfil, error: perfilError } = await supabase
       .from("perfil")
       .select("*")
       .eq("id_auth", user.id)
       .maybeSingle();
 
-    if (error) {
-      console.error("Error al cargar el perfil:", error.message);
+    if (perfilError) {
+      console.error("Error al cargar el perfil:", perfilError.message);
       return null;
     }
 
-    if (data) {
-      id_usuario = data.id_perfil;
+    if (perfil) {
+      id_usuario = perfil.id_perfil;
     }
 
-    return data;
+    return perfil;
   },
 
   async productDestacados(limit = 12) {
@@ -188,20 +189,23 @@ const request_store = {
 
   async obtenerProductosGuardados() {
     if (!id_usuario) {
-      return false;
+      return [];
     }
+
     const { data: productos, error: productoError } = await supabase
       .from("guardado_producto")
       .select(
-        `*,
-        producto:productos!inner(
-          id_producto,
-          nombre,
-          precio,
-          url_img_product,
-          descripcion,
-          categoria:categorias(id_categoria, nombre)
-        )`,
+        `
+      *,
+      producto:productos!inner(
+        id_producto,
+        nombre,
+        precio,
+        url_img_product,
+        descripcion,
+        categoria:categorias(id_categoria, nombre)
+      )
+    `,
       )
       .eq("id_perfil", id_usuario);
 
@@ -209,7 +213,7 @@ const request_store = {
       throw new Error(productoError.message);
     }
 
-    const listaProductos = productos.map((product) => {
+    return (productos || []).map((product) => {
       const { data } = supabase.storage
         .from("productos")
         .getPublicUrl(product.producto.url_img_product);
@@ -218,12 +222,10 @@ const request_store = {
         ...product,
         producto: {
           ...product.producto,
-          publicUrl: `${data.publicUrl}?v=${product.producto.actualizado || ""}`,
+          publicUrl: data.publicUrl,
         },
       };
     });
-
-    return listaProductos;
   },
 
   async eliminarDeGuardados(id) {
