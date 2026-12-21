@@ -17,7 +17,6 @@ const store = {
     try {
       const perfil = await request_store.obtenerPerfil();
       enMemoriaDatosUsuario(perfil);
-      console.log(await request_store.obtenerProductosGuardados());
     } catch (error) {
       console.error(error);
     }
@@ -26,7 +25,11 @@ const store = {
   async cargarProduDesta() {
     try {
       const productos = await request_store.productDestacados();
-      crearProductDestac(".productos", productos);
+      const esGuardado = await this.determinarGuardadosMegustas();
+
+      if (productos && esGuardado) {
+        crearProductDestac(".productos", productos, esGuardado);
+      }
     } catch (error) {
       console.error(error);
     }
@@ -49,7 +52,12 @@ const store = {
   async cargarProductosRecomendados(categoria) {
     try {
       const productos = await request_store.productRecomen(categoria, 50);
-      crearProductDestac(".productos", productos);
+      const esGuardado = await this.determinarGuardadosMegustas();
+
+      if (productos && esGuardado) {
+        crearProductDestac(".productos", productos, esGuardado);
+      }
+
       loaderTienda.ocultarLoader();
       loaderPantalla.ocultarLoader();
     } catch (error) {
@@ -114,11 +122,26 @@ const store = {
     }
   },
 
+  async determinarGuardadosMegustas() {
+    const lista = await request_store.obtenerProductosGuardados();
+    let productosDelUsuario = [];
+
+    if (!lista) {
+      return false;
+    }
+
+    lista.forEach((p) => {
+      productosDelUsuario.push(p.id_producto);
+    });
+    return productosDelUsuario;
+  },
+
   async storeInit() {
+    await this.perfiUsuario();
+
     await Promise.allSettled([
       this.cargarProduDesta(),
       this.cargarCategoriasEnlaces(),
-      this.perfiUsuario(),
       this.cargarListaProductos(),
     ]);
   },

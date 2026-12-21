@@ -461,6 +461,7 @@ section option:hover {
 }
 
 .vista_previa {
+  overflow: hidden;
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
   border: 1px solid rgb(233, 233, 233);
   background-color: var(--colorBlanco);
@@ -978,7 +979,7 @@ section option:hover {
 .SelectPrevi_images {
   display: grid;
   grid-template-columns: 40% auto;
-  gap: 10px;
+  gap: 50px;
 }
 
 .previsualizarIMG {
@@ -1051,86 +1052,6 @@ section option:hover {
 }
 .btnIMGProduct span {
   font-size: 28px;
-}
-
-/* =====================================================
-   DESKSTYLE — SISTEMA RESPONSIVO DEL DASHBOARD
-   ===================================================== */
-
-/* Ajustes generales */
-
-.dashboard {
-  width: 100%;
-  min-width: 0;
-  min-height: 100dvh;
-  height: 100dvh;
-  grid-template-columns: 250px minmax(0, 1fr);
-}
-
-.dinamico_panatallas {
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.content,
-.interfaz_productos,
-.interfaz_categorias,
-.interfaz_pedidos,
-.interfaz_productView,
-.interfaz_clientes,
-.interfaz_perfil {
-  min-width: 0;
-  max-width: 100%;
-  scrollbar-width: thin;
-  scrollbar-color: #cbd2dc transparent;
-}
-
-.targetas_resumen,
-.contenedores_vista_previa,
-.contenedor_acci_rapidas {
-  min-width: 0;
-}
-
-.targeta,
-.vista_previa,
-.caja_accion {
-  min-width: 0;
-}
-
-/* =====================================================
-   LAPTOPS — 1200px a 1399px
-   ===================================================== */
-
-@media (max-width: 1399px) {
-  .sidebar {
-    width: 230px;
-  }
-
-  .sidebar.active {
-    width: 76px;
-  }
-
-  .dashboard {
-    grid-template-columns: 230px minmax(0, 1fr);
-  }
-
-  .targetas_resumen {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .content_productos {
-    grid-template-columns: minmax(0, 1fr) 35%;
-  }
-
-  .columna_izquier,
-  .columna_derecha {
-    max-height: 73vh;
-  }
-
-  .agregarProduct {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* =====================================================
