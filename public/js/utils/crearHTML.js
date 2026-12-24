@@ -16,13 +16,14 @@ function crearProductDestac(conten, datos, esGuardado) {
       "Volver a cargar",
       "recargar",
       2,
-      () => {},
+      () => {
+        location.reload();
+      },
     );
 
     return;
   }
 
-  // EXISTEN PRODUCTOS
   const fragmento = document.createDocumentFragment();
 
   datos.forEach((p) => {
@@ -119,6 +120,27 @@ function crearCategsEnlaces(conten, datos) {
     fragmento.appendChild(categoria);
   });
 
+  contenedor.appendChild(fragmento);
+}
+
+function rendirizarOpcionesCategorias(cont, datos) {
+  const contenedor = document.querySelector(cont);
+  if (!contenedor || !Array.isArray(datos)) return;
+
+  const fragmento = document.createDocumentFragment();
+  contenedor.innerHTML = "";
+  datos.forEach((e) => {
+    const opcion = document.createElement("div");
+    opcion.className = `op_desgableCateg`;
+    opcion.dataset.categ = e.id_categoria;
+    opcion.innerHTML = `
+      <span class="material-symbols-outlined">
+        check_circle
+      </span>
+    ${e.nombre}`;
+
+    fragmento.appendChild(opcion);
+  });
   contenedor.appendChild(fragmento);
 }
 
@@ -416,7 +438,7 @@ function crearContProductosGuardos(conten, datos) {
   contenedor.innerHTML = "";
 
   contenedor.innerHTML = `
-    <section class="listCompra_guardada">
+     <section class="listCompra_guardada ">
           <div class="header_listcg">
             <span
               style="font-size: 40px"
@@ -430,12 +452,71 @@ function crearContProductosGuardos(conten, datos) {
                 En esta sección encontrarás los productos que guardastes para
                 ver o comprar más tarde.
               </p>
+
+              <div class="menu_lista_guardado">
+                <div class="opciones_vista_guardado">
+                  <span class="titulo_vista_guardado">Vista:</span>
+
+                  <div class="botones_vista_guardado">
+                    <!-- Vista de cuadrícula -->
+                    <button
+                      type="button"
+                      class="btn_vista_guardado activo"
+                      id="btnCuadriV"
+                      data-vista="cuadricula"
+                      title="Vista de cuadrícula"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                      </svg>
+
+                      <span>Cuadrícula</span>
+                    </button>
+
+                    <!-- Vista de lista -->
+                    <button
+                      type="button"
+                      class="btn_vista_guardado"
+                      id="btnListaV"
+                      data-vista="lista"
+                      title="Vista de lista"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <line x1="9" y1="6" x2="21" y2="6" />
+                        <line x1="9" y1="12" x2="21" y2="12" />
+                        <line x1="9" y1="18" x2="21" y2="18" />
+                        <circle cx="4" cy="6" r="1" />
+                        <circle cx="4" cy="12" r="1" />
+                        <circle cx="4" cy="18" r="1" />
+                      </svg>
+
+                      <span>Lista</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <h4 style="margin: 10px 0">Productos guardados</h4>
-          <div class="guardos_listcg">
-          </div>
-     </section>`;
+          <div class="guardos_listcg cuadricula"></div>
+        </section>`;
 
   renderizarProductosGuardados(".guardos_listcg", datos);
 }
@@ -447,7 +528,6 @@ function renderizarProductosGuardados(conten, datos) {
 
   contenedor.innerHTML = "";
 
-  // ESTADO VACÍO
   if (datos.length === 0) {
     const estado = new estadoVacio(".contenidoCentral");
 
@@ -458,7 +538,7 @@ function renderizarProductosGuardados(conten, datos) {
       "verProductos",
       1,
       () => {
-        // Aquí ejecutas la acción que necesites.
+        location.reload();
       },
     );
     return;
@@ -478,43 +558,51 @@ function renderizarProductosGuardados(conten, datos) {
     const id_producto = p.id_producto || 0;
     const descripcion = p.producto.descripcion || "Sin descripción";
     const fecha = formatearFecha(p.registrado) || "Sin fecha";
+    const precio = p.producto.precio.toFixed(2) || 0.0;
 
     producto.innerHTML = `
-      <img src="${imagen}" alt="${nombre}" />
+   
+              <img src="${imagen}" alt="${nombre}" />
 
-      <div>
-        <div class="btnGuardarProd">
-          <p>Guardado: ${fecha}</p>
-          <i class="fa-solid fa-heart guardActivo"></i>
-        </div>
+              <div class="contenidoGuard_targeta">
+                <div class="btnGuardarProd">
+                  <p>Guardado: ${fecha}</p>
+                  <i class="fa-solid fa-heart guardActivo"></i>
+                </div>
+                <div>
+                  <h4 style="margin-bottom: 4px">${nombre}</h4>
 
-        <h4 style="margin-bottom: 4px">${nombre}</h4>
+                  <p class="descrip_Guardado" style="margin-bottom: 4px">
+                    ${descripcion}
+                  </p>
 
-        <p class="descrip_Guardado" style="margin-bottom: 4px">
-          ${descripcion}
-        </p>
+                  <div class="calificacionProduct_guardado">
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <p>(49)</p>
+                  </div>
 
-        <div class="calificacionProduct_guardado">
-          <i class="fa-regular fa-star"></i>
-          <i class="fa-regular fa-star"></i>
-          <i class="fa-regular fa-star"></i>
-          <i class="fa-regular fa-star"></i>
-          <i class="fa-regular fa-star"></i>
-          <p>(49)</p>
-        </div>
+                  <p class="precio_Guardado">$${precio}</p>
+                </div>
+                <div class="btnsAccionesGd">
+                  <button class="btnElimGuardado" data-id="${id}">
+                    <span class="material-symbols-outlined">delete</span>
+                    Eliminar
+                  </button>
 
-        <div class="btnsAccionesGd">
-          <button class="btnElimGuardado" data-id="${id}">
-            <span class="material-symbols-outlined">delete</span>
-            Eliminar
-          </button>
-
-          <button class="agregarCarritoGuardado" data-id="${id_producto}">
-            <span class="material-symbols-outlined">shopping_cart</span>
-            Agregar al carrito
-          </button>
-        </div>
-      </div>
+                  <button
+                    class="agregarCarritoGuardado"
+                    data-id="${id_producto}"
+                  >
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    Agregar al carrito
+                  </button>
+                </div>
+              </div>
+     
     `;
 
     fragmento.appendChild(producto);
@@ -535,6 +623,7 @@ function formatearFecha(fecha) {
 export {
   crearProductDestac,
   crearCategsEnlaces,
+  rendirizarOpcionesCategorias,
   renderizarProducto,
   renderizarInicio,
   crearContProductosGuardos,

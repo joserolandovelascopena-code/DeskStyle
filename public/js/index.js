@@ -3,6 +3,7 @@ import {
   crearProductDestac,
   crearCategsEnlaces,
   crearContProductosGuardos,
+  rendirizarOpcionesCategorias,
 } from "./utils/crearHTML.js";
 import { enMemoriaDatosUsuario } from "./eventosInicio.js";
 import { obtenerProductosEnMemoria } from "./eventosInicio.js";
@@ -11,12 +12,13 @@ import { mostrarToast } from "../../admin/js/utils/toast.js";
 
 const loaderTienda = new loader_tienda(".loaderGoogle");
 const loaderPantalla = new loader_tienda(".loaderLayout");
-
+let datosUsuario = [];
 const store = {
   async perfiUsuario() {
     try {
       const perfil = await request_store.obtenerPerfil();
       enMemoriaDatosUsuario(perfil);
+      datosUsuario = perfil;
     } catch (error) {
       console.error(error);
     }
@@ -40,6 +42,7 @@ const store = {
     try {
       const categorias = await request_store.categoriasEnlaces();
       crearCategsEnlaces(".menu_categorias", categorias);
+      rendirizarOpcionesCategorias(".despegable_categorias", categorias);
     } catch (error) {
       console.error(error);
     }
@@ -47,7 +50,9 @@ const store = {
 
   async cargarListaProductos() {
     const productos = await request_store.cargarListaProductos();
-    obtenerProductosEnMemoria(productos);
+    const esGuardado = await this.determinarGuardadosMegustas();
+
+    obtenerProductosEnMemoria(productos, esGuardado);
   },
 
   async cargarProductosRecomendados(categoria) {
@@ -99,10 +104,10 @@ const store = {
 
     try {
       const lista = await request_store.obtenerProductosGuardados();
-
       crearContProductosGuardos(".contenidoCentral", lista);
-
-      return true;
+      if (lista.length > 0) {
+        return true;
+      } else return false;
     } catch (error) {
       console.error("Ocurrió un problema:", error);
       return false;

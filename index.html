@@ -199,10 +199,18 @@
         <nav class="menu_paginas">
           <ul>
             <li class="opcio_selector">
-              <button id="btn_categorias" class="btn_categorias_op">
-                <span class="material-symbols-outlined"> menu_open </span>
-                Categorias
-              </button>
+              <div class="dropdown_categorias">
+                <button
+                  id="btn_categorias"
+                  class="btn_categorias_op"
+                  type="button"
+                  aria-expanded="false"
+                >
+                  <span class="material-symbols-outlined">menu_open</span>
+                  Categorias
+                </button>
+                <div class="despegable_categorias"></div>
+              </div>
 
               <button class="btnVolver_vp" id="btnVolver_vp">
                 <span class="material-symbols-outlined">arrow_back</span>
@@ -283,7 +291,7 @@
               <span class="material-symbols-outlined"> trending_flat </span>
             </div>
           </div>
-          <article class="productos">
+          <article id="productosDestac" class="productos">
             <div class="CardProducto">
               <div class="img_product">
                 <img
