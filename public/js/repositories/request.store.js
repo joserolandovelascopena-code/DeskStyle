@@ -4,7 +4,6 @@ let id_usuario = null;
 
 const request_store = {
   async obtenerPerfil() {
-    // Siempre comenzar sin un usuario identificado.
     id_usuario = null;
 
     const { data, error } = await supabase.auth.getSession();

@@ -1,20 +1,26 @@
 import { store } from "./index.js";
 import { mostrarToast } from "../../admin/js/utils/toast.js";
-import { renderizarProducto, renderizarInicio } from "./utils/crearHTML.js";
+import {
+  renderizarProducto,
+  renderizarInicio,
+  crearProductDestac,
+} from "./utils/crearHTML.js";
 import { loader_tienda, volverAlInicio } from "./utils/utils.js";
 import { supabase } from "../../db/supabase.js";
 import { logoutUsuario } from "../../db/auth.js";
 
-let id_producto = null;
-let precioCarrito = null;
 let datosUsuario = null;
-
+let precioCarrito = null;
 let productosEmemoria = [];
+let guardadosProduct = [];
+
 const loaderTienda = new loader_tienda(".loaderGoogle");
 const loaderPantalla = new loader_tienda(".loaderLayout");
 
-export function obtenerProductosEnMemoria(productos) {
+export function obtenerProductosEnMemoria(productos, guardados) {
   productosEmemoria = productos;
+  console.log(productosEmemoria);
+  guardadosProduct = guardados;
 }
 
 const contenidoCentral = document.querySelector(".contenidoCentral");
@@ -278,6 +284,26 @@ document
 
     const ok = await store.obtenerListProductosGuarados();
 
+    if (ok) {
+      const contenedorListaGD = document.querySelector(".guardos_listcg");
+      const btnCuadrGD = document.getElementById("btnCuadriV");
+      const btnlistaGD = document.getElementById("btnListaV");
+
+      btnCuadrGD.addEventListener("click", () => {
+        btnCuadrGD.classList.add("activo");
+        btnlistaGD.classList.remove("activo");
+        contenedorListaGD.classList.remove("lista");
+        contenedorListaGD.classList.add("cuadricula");
+      });
+
+      btnlistaGD.addEventListener("click", () => {
+        btnlistaGD.classList.add("activo");
+        btnCuadrGD.classList.remove("activo");
+        contenedorListaGD.classList.remove("cuadricula");
+        contenedorListaGD.classList.add("lista");
+      });
+    }
+
     if (ok || !ok) {
       loaderTienda.ocultarLoader();
       loaderPantalla.ocultarLoader();
@@ -327,6 +353,7 @@ async function configurarFotoPerfil(datosUsuario) {
 function enMemoriaDatosUsuario(datos) {
   // Guardar el estado actual del usuario.
   datosUsuario = datos || null;
+  console.log(datosUsuario);
 
   const btnIniciarSesion = document.getElementById("btnIniciarSesion");
   const btnRegistrarme = document.getElementById("btnRegistrarme");
@@ -388,7 +415,33 @@ function abrirVentaCT() {
 function cerrarVentaCT() {
   venCuenta.classList.remove("mostrar");
 }
+const despegableOpCateg = document.querySelector(".despegable_categorias");
 
+if (despegableOpCateg) {
+  despegableOpCateg.addEventListener("click", (e) => {
+    const categoria = e.target.closest(".op_desgableCateg");
+    if (!categoria) return;
+
+    const idCategoria = categoria.dataset.categ?.trim();
+    if (!idCategoria) return;
+
+    const resultado = productosEmemoria.filter(
+      (p) => Number(p.id_categoria) === Number(idCategoria),
+    );
+
+    crearProductDestac(".productos", resultado, guardadosProduct);
+
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
+    requestAnimationFrame(() => {
+      document
+        .getElementById("productosDestac")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+}
 const headerFlotante = document.querySelector(".menu_flotante");
 let timer;
 window.addEventListener("scroll", () => {

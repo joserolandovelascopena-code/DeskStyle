@@ -573,7 +573,7 @@
 }
 
 .headerSección {
-  padding: 0 15px;
+  padding: 15px;
   display: grid;
   grid-template-columns: repeat(2, auto);
   justify-content: space-between;

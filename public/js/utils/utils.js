@@ -183,7 +183,6 @@ export class estadoVacio {
     this.contenedor = document.querySelector(contenedor);
     this.tipo = 1;
     this.imagenVC = "";
-    this.accionBtn = "recargar";
     this.ejecutarAccion = null;
   }
 
@@ -198,10 +197,6 @@ export class estadoVacio {
     if (typeof this.ejecutarAccion === "function") {
       await this.ejecutarAccion();
       return;
-    }
-
-    if (this.accionBtn === "recargar") {
-      location.reload();
     }
   }
 

@@ -310,7 +310,7 @@ textarea {
 }
 
 .menu_paginas ul {
-  overflow: hidden;
+  overflow: visible;
   position: relative;
   display: flex;
   gap: 40px;
@@ -320,6 +320,7 @@ textarea {
 }
 
 #btn_categorias {
+  position: relative;
   padding: 8px 12px;
   background: var(--colorPrimario);
   color: #ffffff;
@@ -333,6 +334,51 @@ textarea {
 
 #btn_categorias:active {
   scale: 0.98;
+}
+
+.dropdown_categorias {
+  position: relative;
+  display: inline-block;
+}
+
+.despegable_categorias {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 230px;
+  max-width: 300px;
+  background: var(--colorBlanco, #ffffff);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border: 1px solid gainsboro;
+  z-index: 8;
+  color: #000;
+  overflow: hidden;
+}
+
+.op_desgableCateg {
+  padding: 8px 10px;
+  border-bottom: 1px solid gainsboro;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0s ease-in-out;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.op_desgableCateg:hover {
+  background: #f1f1f1;
+}
+
+.op_desgableCateg:active {
+  background: #e4e4e4;
+}
+.dropdown_categorias:hover .despegable_categorias,
+.dropdown_categorias:focus-within .despegable_categorias {
+  display: block;
 }
 
 .opcio_selector:has(.btnVolver_vp.mostrar) #btn_categorias {
@@ -552,7 +598,7 @@ textarea {
   .menu_paginas ul {
     gap: 20px;
     padding: var(--paddingResponsive);
-    overflow-x: auto;
+    overflow-x: visible;
   }
 
   #btn_categorias {

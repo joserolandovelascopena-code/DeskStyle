@@ -16,12 +16,16 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--colorTerciario);
+  background: #e9e9ee;
   border-radius: 10px;
   padding: var(--paddingSite);
 }
 .icono_listcg {
   color: var(--colorSecundario);
+}
+.info_header_listcg {
+  position: relative;
+  width: 100%;
 }
 
 .info_header_listcg p {
@@ -32,7 +36,89 @@
   font-size: 14px;
 }
 
-.guardos_listcg {
+.menu_lista_guardado {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px 20px;
+  margin-top: 10px;
+
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 15px;
+}
+
+.menu_lista_guardado .opciones_vista_guardado {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.menu_lista_guardado .titulo_vista_guardado {
+  font-size: 15px;
+  font-weight: 600;
+  color: #000418;
+  white-space: nowrap;
+}
+
+.menu_lista_guardado .botones_vista_guardado {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu_lista_guardado .btn_vista_guardado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 10px;
+
+  border: 1px solid #e2e5ec;
+  border-radius: 8px;
+  background: #f7f8fa;
+  color: #000418;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.menu_lista_guardado .btn_vista_guardado svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.menu_lista_guardado .btn_vista_guardado:hover {
+  background: #fff3e5;
+  border-color: #ff8900;
+  color: #ff8900;
+}
+
+.menu_lista_guardado .btn_vista_guardado.activo {
+  background: #000418;
+  color: #ffffff;
+  border-color: #000418;
+
+  box-shadow: 0 3px 8px rgba(0, 4, 24, 0.12);
+}
+
+.menu_lista_guardado .btn_vista_guardado.activo:hover {
+  background: #111a35;
+  border-color: #111a35;
+  color: #ffffff;
+}
+
+.guardos_listcg.cuadricula {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 15px;
@@ -43,7 +129,7 @@
   border-radius: 8px;
 }
 
-.producto_guarado {
+.guardos_listcg.cuadricula .producto_guarado {
   position: relative;
   display: grid;
   grid-template-columns: 30% auto;
@@ -54,14 +140,20 @@
   border: 1px solid gainsboro;
 }
 
-.producto_guarado img {
+.guardos_listcg.cuadricula .precio_Guardado {
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.guardos_listcg.cuadricula .producto_guarado img {
   width: 100%;
   min-height: 120px;
   height: 160px;
   object-fit: contain;
 }
 
-.btnGuardarProd {
+.guardos_listcg.cuadricula .btnGuardarProd {
   display: grid;
   grid-template-columns: repeat(2, auto);
   align-items: center;
@@ -70,41 +162,41 @@
   background: transparent;
 }
 
-.btnGuardarProd i {
+.guardos_listcg.cuadricula .btnGuardarProd i {
   font-size: 29px;
   transition: 0.3 ease-in-out;
   cursor: pointer;
 }
 
-.btnGuardarProd i.guardado_prod {
+.guardos_listcg.cuadricula .btnGuardarProd i.guardado_prod {
   color: var(--colorSecundario);
 }
 
-.btnGuardarProd i:active {
+.guardos_listcg.cuadricula .btnGuardarProd i:active {
   scale: 1.1;
 }
 
-.btnGuardarProd i.guardActivo {
+.guardos_listcg.cuadricula .btnGuardarProd i.guardActivo {
   color: var(--colorSecundario);
 }
 
-.btnGuardarProd p {
+.guardos_listcg.cuadricula .btnGuardarProd p {
   font-size: 13px;
   color: #a4a8af;
 }
 
-.calificacionProduct_guardado {
+.guardos_listcg.cuadricula .calificacionProduct_guardado {
   display: flex;
   gap: 8px;
   margin-bottom: 5px;
 }
-.btnsAccionesGd {
+.guardos_listcg.cuadricula .btnsAccionesGd {
   display: flex;
   gap: 15px;
   justify-content: right;
 }
 
-.btnElimGuardado,
+.guardos_listcg.cuadricula .btnElimGuardado,
 .agregarCarritoGuardado {
   margin-top: 10px;
   border-radius: 8px;
@@ -117,22 +209,162 @@
   font-size: 14px;
 }
 
-.btnElimGuardado:active,
+.guardos_listcg.cuadricula .btnElimGuardado:active,
 .agregarCarritoGuardado:active {
   scale: 0.97;
 }
 
-.btnElimGuardado {
+.guardos_listcg.cuadricula .btnElimGuardado {
   background: #f8f8f8;
   border: 2px solid #e4e2e2;
 }
 
-.agregarCarritoGuardado {
+.guardos_listcg.cuadricula .agregarCarritoGuardado {
   background-color: var(--colorSecundario);
   color: var(--colorBlanco);
 }
 
-.agregarCarritoGuardado:hover {
+.guardos_listcg.cuadricula .agregarCarritoGuardado:hover {
+  background-color: #da7401;
+  color: var(--colorBlanco);
+}
+
+/*Opción de vista de lista*/
+
+.guardos_listcg.lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  padding: 15px;
+  padding: var(--paddingSite);
+  border: 1px solid rgb(207, 207, 207);
+  background: white;
+  border-radius: 8px;
+}
+
+.guardos_listcg.lista .producto_guarado {
+  position: relative;
+  display: grid;
+  grid-template-columns: 10% auto;
+  gap: 15px;
+  padding: var(--paddingSite);
+  box-shadow: 3px 4px 5px gainsboro;
+  border-radius: 10px;
+  border: 1px solid gainsboro;
+}
+
+.guardos_listcg.lista .precio_Guardado {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.guardos_listcg.lista .producto_guarado img {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+}
+
+.guardos_listcg.lista .contenidoGuard_targeta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.guardos_listcg.lista .btnGuardarProd {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 5px;
+  background: transparent;
+}
+
+.guardos_listcg.lista .descrip_Guardado {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.guardos_listcg.lista .btnGuardarProd i {
+  font-size: 24px;
+  transition: 0.3 ease-in-out;
+  cursor: pointer;
+}
+
+.guardos_listcg.lista .btnGuardarProd i.guardado_prod {
+  color: var(--colorSecundario);
+}
+
+.guardos_listcg.lista .btnGuardarProd i:active {
+  scale: 1.1;
+}
+
+.guardos_listcg.lista .btnGuardarProd i.guardActivo {
+  color: var(--colorSecundario);
+}
+
+.guardos_listcg.lista .btnGuardarProd p {
+  font-size: 13px;
+  color: #a4a8af;
+}
+
+.guardos_listcg.lista .calificacionProduct_guardado {
+  display: none;
+}
+.guardos_listcg.lista .btnsAccionesGd {
+  display: flex;
+  gap: 15px;
+  justify-content: right;
+  align-items: stretch;
+}
+
+.guardos_listcg.lista .agregarCarritoGuardado {
+  border-radius: 8px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-size: 15px;
+  align-items: flex-start;
+  height: fit-content;
+}
+.guardos_listcg.lista .btnElimGuardado {
+  margin-top: 10px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-size: 15px;
+  align-items: flex-start;
+  height: fit-content;
+}
+.guardos_listcg.lista .btnElimGuardado span {
+  font-size: 22px;
+}
+.guardos_listcg.lista .agregarCarritoGuardado span {
+  font-size: 22px;
+}
+.guardos_listcg.lista .btnElimGuardado:active,
+.agregarCarritoGuardado:active {
+  scale: 0.97;
+}
+
+.guardos_listcg.lista .btnElimGuardado {
+  background: #f8f8f8;
+  border: 2px solid #e4e2e2;
+}
+
+.guardos_listcg.lista .agregarCarritoGuardado {
+  background-color: var(--colorSecundario);
+  color: var(--colorBlanco);
+}
+
+.guardos_listcg.lista .agregarCarritoGuardado:hover {
   background-color: #da7401;
   color: var(--colorBlanco);
 }
@@ -144,19 +376,19 @@
     padding: 30px 40px;
   }
 
-  .guardos_listcg {
+  .guardos_listcg.cuadricula {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
     padding: 24px;
   }
 
-  .producto_guarado {
+  .guardos_listcg.cuadricula .producto_guarado {
     grid-template-columns: 160px minmax(0, 1fr);
     gap: 20px;
     padding: 18px;
   }
 
-  .producto_guarado img {
+  .guardos_listcg.cuadricula .producto_guarado img {
     height: 190px;
   }
 }
@@ -184,13 +416,13 @@
     font-size: 15px;
   }
 
-  .guardos_listcg {
+  .guardos_listcg.cuadricula {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
     padding: 20px;
   }
 
-  .producto_guarado {
+  .guardos_listcg.cuadricula .producto_guarado {
     grid-template-columns: minmax(130px, 30%) minmax(0, 1fr);
     gap: 15px;
     padding: 16px;
@@ -199,76 +431,137 @@
       transform 0.2s ease;
   }
 
-  .producto_guarado:hover {
+  .guardos_listcg.cuadricula .producto_guarado:hover {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.09);
     transform: translateY(-2px);
   }
 
-  .producto_guarado img {
+  .guardos_listcg.cuadricula .producto_guarado img {
     height: 175px;
     min-height: 0;
   }
 
-  .producto_guarado h4 {
+  .guardos_listcg.cuadricula .producto_guarado h4 {
     font-size: 17px;
     line-height: 1.4;
   }
 
-  .descrip_Guardado {
+  .guardos_listcg.cuadricula .descrip_Guardado {
     font-size: 14px;
     line-height: 1.5;
   }
 
-  .btnGuardarProd i {
+  .guardos_listcg.cuadricula .btnGuardarProd i {
     font-size: 30px;
   }
 
-  .btnGuardarProd p {
+  .guardos_listcg.cuadricula .btnGuardarProd p {
     font-size: 13px;
   }
 
-  .btnElimGuardado,
-  .agregarCarritoGuardado {
+  .guardos_listcg.cuadricula .btnElimGuardado,
+  .guardos_listcg.cuadricula .agregarCarritoGuardado {
     padding: 9px 14px;
     font-size: 13px;
   }
 }
 
 @media (max-width: 700px) {
+  .menu_lista_guardado {
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 10px;
+  }
+
+  .menu_lista_guardado .titulo_vista_guardado {
+    font-size: 13px;
+  }
+
+  .menu_lista_guardado .btn_vista_guardado {
+    padding: 8px 8px;
+    font-size: 13px;
+  }
+
   .header_listcg h3 {
     font-size: 16px;
   }
-  .guardos_listcg {
+  .guardos_listcg.cuadricula {
     grid-template-columns: 1fr;
     padding: 0;
     border: none;
     background: transparent;
   }
 
-  .producto_guarado img {
+  .guardos_listcg.cuadricula .producto_guarado img {
     height: 140px;
   }
 
-  .producto_guarado {
+  .guardos_listcg.cuadricula .producto_guarado {
     background: #ffffff;
     grid-template-columns: 30% auto;
   }
-  .producto_guarado h4 {
+  .guardos_listcg.cuadricula .producto_guarado h4 {
     font-size: 15px;
   }
 
-  .descrip_Guardado {
+  .guardos_listcg.cuadricula .precio_Guardado {
+    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .guardos_listcg.cuadricula .descrip_Guardado {
     font-size: 14px;
     padding-bottom: 5px;
   }
-  .btnGuardarProd p {
+  .guardos_listcg.cuadricula .btnGuardarProd p {
     font-size: 12px;
     color: #a4a8af;
   }
 
-  .btnElimGuardado,
-  .agregarCarritoGuardado {
+  .guardos_listcg.cuadricula .btnElimGuardado,
+  .guardos_listcg.cuadricula .agregarCarritoGuardado {
     padding: 4px 8px;
+    font-size: 13px;
+  }
+
+  .guardos_listcg.lista {
+    gap: 12px;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+
+  .guardos_listcg.lista .producto_guarado {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+    background: #ffffff;
+  }
+
+  .guardos_listcg.lista .producto_guarado img {
+    height: 92px;
+  }
+
+  .guardos_listcg.lista .contenidoGuard_targeta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .guardos_listcg.lista .descrip_Guardado {
+    font-size: 13px;
+  }
+
+  .guardos_listcg.lista .btnsAccionesGd {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .guardos_listcg.lista .btnElimGuardado,
+  .guardos_listcg.lista .agregarCarritoGuardado {
+    margin-top: 6px;
+    padding: 6px 10px;
     font-size: 13px;
   }
 }
@@ -292,68 +585,68 @@
   }
 
   .header_listcg h3 {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.3;
   }
 
   .info_header_listcg p {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.4;
   }
 
-  .guardos_listcg {
+  .guardos_listcg.cuadricula {
     gap: 10px;
   }
 
-  .producto_guarado {
+  .guardos_listcg.cuadricula .producto_guarado {
     grid-template-columns: 100px minmax(0, 1fr);
     gap: 9px;
     padding: 10px;
     border-radius: 8px;
   }
 
-  .producto_guarado img {
+  .guardos_listcg.cuadricula .producto_guarado img {
     height: 125px;
     min-height: 0;
     object-fit: contain;
   }
 
-  .producto_guarado h4 {
+  .guardos_listcg.cuadricula .producto_guarado h4 {
     font-size: 13px;
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
 
-  .descrip_Guardado {
+  .guardos_listcg.cuadricula .descrip_Guardado {
     font-size: 12px;
     line-height: 1.35;
   }
 
-  .calificacionProduct_guardado {
+  .guardos_listcg.cuadricula .calificacionProduct_guardado {
     gap: 5px;
     font-size: 12px;
     flex-wrap: wrap;
   }
 
-  .btnGuardarProd {
+  .guardos_listcg.cuadricula .btnGuardarProd {
     padding-bottom: 10px;
   }
 
-  .btnGuardarProd i {
+  .guardos_listcg.cuadricula .btnGuardarProd i {
     font-size: 23px;
   }
 
-  .btnGuardarProd p {
+  .guardos_listcg.cuadricula .btnGuardarProd p {
     font-size: 11px;
   }
 
-  .btnsAccionesGd {
+  .guardos_listcg.cuadricula .btnsAccionesGd {
     gap: 6px;
     flex-wrap: wrap;
   }
 
-  .btnElimGuardado,
-  .agregarCarritoGuardado {
+  .guardos_listcg.cuadricula .btnElimGuardado,
+  .guardos_listcg.cuadricula .agregarCarritoGuardado {
     margin-top: 7px;
     padding: 6px 8px;
     font-size: 11px;
@@ -361,8 +654,8 @@
     justify-content: center;
   }
 
-  .btnElimGuardado i,
-  .agregarCarritoGuardado i {
+  .guardos_listcg.cuadricula .btnElimGuardado i,
+  .guardos_listcg.cuadricula .agregarCarritoGuardado i {
     font-size: 12px;
   }
 }
